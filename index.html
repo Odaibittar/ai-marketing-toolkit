@@ -1,0 +1,1084 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<meta name="description" content="AI Marketing Toolkit by Odai Bittar — three working B2B marketing tools: content generator, campaign & competitor analyzer, and SEO keyword planner. English, Swedish and Arabic output." />
+<link rel="icon" href="data:," />
+<title>AI Marketing Toolkit — Built by Odai Bittar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0a1e46; --navy2:#0d2a5e; --blue:#0067e0; --blue-dark:#0052b3;
+    --sky:#e8f1fd; --sky2:#f3f8ff; --ink:#13233f; --muted:#5b6b85;
+    --line:#dbe5f3; --white:#fff; --green:#0e9f6e; --amber:#d97706; --red:#dc2626;
+    --radius:16px; --shadow:0 10px 30px rgba(10,30,70,.08);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Manrope",system-ui,sans-serif;color:var(--ink);background:#f6f9fe;
+       padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+  h1,h2,h3{font-family:"Sora",sans-serif;color:var(--navy);margin:0}
+  button,select,input,textarea{font:inherit}
+  button{cursor:pointer}
+  a{color:var(--blue)}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+
+  /* ---------- Hero ---------- */
+  .hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 55%,#0b3d91 100%);color:#fff;position:relative;overflow:hidden}
+  .hero::before{content:"";position:absolute;inset:0;
+    background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);
+    background-size:44px 44px;mask-image:radial-gradient(ellipse 90% 100% at 30% 0%,#000 30%,transparent 75%)}
+  .hero::after{content:"";position:absolute;width:520px;height:520px;border-radius:50%;
+    background:radial-gradient(circle,rgba(0,103,224,.5),transparent 65%);top:-220px;right:-120px}
+  .hero-in{position:relative;z-index:1;padding-top:52px;padding-bottom:40px}
+  .badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);
+    padding:6px 14px;border-radius:999px;font-size:.82rem;font-weight:700;letter-spacing:.02em}
+  .badge .dot{width:8px;height:8px;border-radius:50%;background:#34d399}
+  .hero h1{color:#fff;font-size:clamp(2rem,5.2vw,3.4rem);line-height:1.08;margin:18px 0 10px;letter-spacing:-.02em}
+  .hero h1 .accent{color:#6db3ff}
+  .hero .byline{font-size:clamp(1rem,2.4vw,1.2rem);color:#c9dcfa;font-weight:600;margin:0 0 14px}
+  .hero p.lead{max-width:640px;color:#a9c2e8;line-height:1.65;margin:0 0 26px;font-size:1.02rem}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  .btn{display:inline-flex;align-items:center;gap:8px;border:none;border-radius:12px;padding:13px 22px;
+    font-weight:800;font-size:.95rem;text-decoration:none;transition:transform .15s,background .15s,box-shadow .15s;min-height:48px}
+  .btn:active{transform:scale(.98)}
+  .btn-primary{background:var(--blue);color:#fff;box-shadow:0 8px 22px rgba(0,103,224,.4)}
+  .btn-primary:hover{background:var(--blue-dark)}
+  .btn-ghost{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.35)}
+  .btn-ghost:hover{background:rgba(255,255,255,.16)}
+  .btn-light{background:var(--sky);color:var(--navy)}
+  .btn-light:hover{background:#d8e8fc}
+  .btn-sm{padding:9px 16px;min-height:40px;font-size:.88rem;border-radius:10px}
+  .hero-tools{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:36px}
+  .hero-tool{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:var(--radius);
+    padding:18px;text-align:left;color:#fff;width:100%;transition:background .15s,border-color .15s}
+  .hero-tool:hover{background:rgba(255,255,255,.13);border-color:rgba(255,255,255,.35)}
+  .hero-tool .ic{width:42px;height:42px;border-radius:11px;background:var(--blue);display:grid;place-items:center;margin-bottom:12px}
+  .hero-tool h3{color:#fff;font-size:1.02rem;margin-bottom:5px}
+  .hero-tool p{margin:0;color:#a9c2e8;font-size:.88rem;line-height:1.5}
+  .hero-tool .go{color:#6db3ff;font-weight:800;font-size:.85rem;margin-top:10px;display:inline-block}
+
+  /* ---------- Tabs ---------- */
+  .tabbar{position:sticky;top:0;z-index:20;background:rgba(246,249,254,.92);backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line)}
+  .tabs{display:flex;gap:8px;padding:12px 0;overflow-x:auto;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{flex:1 0 auto;display:flex;align-items:center;justify-content:center;gap:9px;padding:13px 18px;border-radius:12px;
+    border:1.5px solid var(--line);background:#fff;font-weight:800;color:var(--muted);font-size:.94rem;min-height:50px;transition:all .15s}
+  .tab:hover{border-color:var(--blue);color:var(--navy)}
+  .tab[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:#fff;box-shadow:0 8px 20px rgba(10,30,70,.25)}
+  .tab .num{width:24px;height:24px;border-radius:7px;background:var(--sky);color:var(--blue);display:grid;place-items:center;font-size:.8rem;flex:none}
+  .tab[aria-selected="true"] .num{background:var(--blue);color:#fff}
+
+  /* ---------- Panels & cards ---------- */
+  main{padding-top:30px;padding-bottom:10px}
+  .panel{display:none}
+  .panel.active{display:block;animation:fade .3s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){.panel.active{animation:none}html{scroll-behavior:auto}}
+  .panel-head{margin-bottom:22px}
+  .panel-head h2{font-size:clamp(1.5rem,3.4vw,2rem);letter-spacing:-.01em}
+  .panel-head p{color:var(--muted);line-height:1.65;max-width:720px;margin:8px 0 0}
+  .grid{display:grid;grid-template-columns:380px 1fr;gap:20px;align-items:start}
+  .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px}
+  .card h3{font-size:1.05rem;margin-bottom:4px}
+  .card .sub{color:var(--muted);font-size:.88rem;line-height:1.55;margin:0 0 16px}
+  .sticky{position:sticky;top:92px}
+
+  label{display:block;font-weight:800;font-size:.85rem;color:var(--navy);margin:16px 0 7px}
+  label:first-of-type{margin-top:0}
+  .hint{font-weight:600;color:var(--muted);font-size:.78rem}
+  input[type="text"],input[type="number"],select,textarea{width:100%;padding:12px 14px;border:1.5px solid var(--line);
+    border-radius:11px;background:#fbfdff;color:var(--ink);min-height:48px;transition:border-color .15s,box-shadow .15s}
+  textarea{resize:vertical;line-height:1.55}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,103,224,.15);background:#fff}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .seg{display:flex;background:var(--sky2);border:1.5px solid var(--line);border-radius:11px;padding:4px;gap:4px}
+  .seg button{flex:1;border:none;background:transparent;padding:10px 6px;border-radius:8px;font-weight:800;
+    color:var(--muted);font-size:.88rem;min-height:42px;transition:all .15s}
+  .seg button[aria-pressed="true"]{background:var(--navy);color:#fff;box-shadow:0 4px 12px rgba(10,30,70,.25)}
+  .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+  .actions .btn-primary{flex:1;justify-content:center}
+
+  /* ---------- Outputs ---------- */
+  .out-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);
+    padding:20px 22px;margin-bottom:16px}
+  .out-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+  .out-head h3{font-size:1rem;display:flex;align-items:center;gap:10px}
+  .out-head .tag{font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--blue);
+    background:var(--sky);padding:4px 10px;border-radius:999px}
+  .out-body{white-space:pre-wrap;line-height:1.7;font-size:.96rem;color:#24365a;background:var(--sky2);
+    border:1px solid #e3edfb;border-radius:12px;padding:16px 18px;word-break:break-word}
+  .out-body[dir="rtl"]{text-align:right;font-size:1.02rem}
+  .copy-btn{display:inline-flex;align-items:center;gap:7px;border:1.5px solid var(--line);background:#fff;color:var(--navy);
+    font-weight:800;font-size:.85rem;padding:9px 15px;border-radius:10px;min-height:40px;transition:all .15s}
+  .copy-btn:hover{border-color:var(--blue);color:var(--blue)}
+  .copy-btn.copied{background:var(--green);border-color:var(--green);color:#fff}
+  .charcount{font-size:.78rem;font-weight:700;color:var(--muted)}
+  .charcount.over{color:var(--red)}
+  .charcount.good{color:var(--green)}
+
+  /* ---------- Metrics ---------- */
+  .metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:16px}
+  .metric{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px}
+  .metric .m-label{font-size:.78rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+  .metric .m-value{font-family:"Sora",sans-serif;font-size:1.65rem;font-weight:800;color:var(--navy);margin:6px 0 2px}
+  .metric .m-note{font-size:.82rem;color:var(--muted);line-height:1.45}
+  .pill{display:inline-block;font-size:.72rem;font-weight:800;padding:3px 10px;border-radius:999px;margin-top:8px}
+  .pill.good{background:#e2f6ec;color:#067a4e}.pill.ok{background:#fdf0dc;color:#9a5b06}.pill.bad{background:#fde4e4;color:#b91c1c}
+  .scorebar{height:9px;background:var(--sky);border-radius:99px;overflow:hidden;margin-top:10px}
+  .scorebar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--blue),#3d94ff);transition:width .5s ease}
+  .recs{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+  .recs li{display:flex;gap:12px;background:var(--sky2);border:1px solid #e3edfb;border-radius:12px;padding:14px 16px;line-height:1.6;font-size:.93rem}
+  .recs .ric{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;margin-top:1px}
+  .ric.warn{background:#fdf0dc}.ric.good{background:#e2f6ec}.ric.info{background:var(--sky)}
+  .verdict{display:flex;gap:16px;align-items:center;background:linear-gradient(135deg,var(--navy),var(--navy2));
+    color:#fff;border-radius:var(--radius);padding:20px 22px;margin-bottom:16px;flex-wrap:wrap}
+  .verdict .v-score{font-family:"Sora",sans-serif;font-size:2.4rem;font-weight:800;line-height:1}
+  .verdict .v-score small{font-size:1rem;color:#8fb8f5}
+  .verdict p{margin:0;color:#c9dcfa;line-height:1.6;flex:1;min-width:220px}
+  .verdict strong{color:#fff}
+
+  /* ---------- Competitor ---------- */
+  .comp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+  .comp-box{border:1.5px solid var(--line);border-radius:14px;padding:16px;background:#fbfdff}
+  .comp-box.you{border-color:var(--blue);background:var(--sky2)}
+  .comp-box .comp-top{display:flex;gap:8px;align-items:center}
+  .comp-box .comp-top input{font-weight:800}
+  .icon-btn{flex:none;width:42px;height:42px;border-radius:10px;border:1.5px solid var(--line);background:#fff;
+    color:var(--muted);display:grid;place-items:center}
+  .icon-btn:hover{color:var(--red);border-color:var(--red)}
+  .dim-row{display:grid;grid-template-columns:1fr 64px;gap:10px;align-items:center;margin-top:10px}
+  .dim-row span{font-size:.85rem;font-weight:700;color:#3c4f70}
+  .dim-row input{padding:8px 10px;min-height:40px;text-align:center;font-weight:800}
+  .rank-row{display:grid;grid-template-columns:34px 1fr auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+  .rank-row:last-child{border-bottom:none}
+  .rank-pos{width:34px;height:34px;border-radius:10px;background:var(--sky);color:var(--navy);font-weight:800;display:grid;place-items:center}
+  .rank-row.first .rank-pos{background:var(--blue);color:#fff}
+  .rank-name{font-weight:800;color:var(--navy)}
+  .rank-name .you-tag{font-size:.7rem;background:var(--blue);color:#fff;padding:2px 8px;border-radius:99px;margin-left:8px;vertical-align:2px}
+  .rank-total{font-family:"Sora",sans-serif;font-weight:800;font-size:1.15rem;color:var(--navy)}
+  .rank-total small{color:var(--muted);font-size:.75rem;font-weight:700}
+  .gap-table{width:100%;border-collapse:collapse;font-size:.9rem}
+  .gap-table th,.gap-table td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left}
+  .gap-table th{color:var(--muted);font-size:.76rem;text-transform:uppercase;letter-spacing:.05em}
+  .gap-table td.num,.gap-table th.num{text-align:right;font-variant-numeric:tabular-nums}
+  .behind{color:var(--red);font-weight:800}.ahead{color:var(--green);font-weight:800}
+
+  /* ---------- SEO ---------- */
+  .cluster{margin-bottom:14px}
+  .cluster h4{margin:0 0 9px;font-size:.92rem;color:var(--navy);font-family:"Sora",sans-serif;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .intent-tag{font-size:.7rem;font-weight:800;padding:3px 10px;border-radius:999px;letter-spacing:.04em;text-transform:uppercase}
+  .intent-commercial{background:#e2f6ec;color:#067a4e}
+  .intent-informational{background:var(--sky);color:var(--blue-dark)}
+  .intent-transactional{background:#fdf0dc;color:#9a5b06}
+  .intent-comparison{background:#efe7fd;color:#6d28d9}
+  .intent-local{background:#fde4e4;color:#b91c1c}
+  .kw-list{display:flex;flex-wrap:wrap;gap:8px}
+  .kw{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-size:.88rem;font-weight:700;
+    color:#2c4066;min-height:38px;transition:all .15s}
+  .kw:hover{border-color:var(--blue);color:var(--blue);background:var(--sky2)}
+  .kw.copied{background:var(--green);border-color:var(--green);color:#fff}
+  .serp{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:14px}
+  .serp .s-url{color:#067a4e;font-size:.85rem;font-weight:700}
+  .serp .s-title{color:#1a0dab;font-size:1.18rem;font-weight:600;line-height:1.35;margin:3px 0 4px;font-family:arial,sans-serif}
+  .serp .s-desc{color:#4d5156;font-size:.92rem;line-height:1.55;font-family:arial,sans-serif}
+  .serp .s-meta{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;align-items:center}
+  .outline{line-height:1.75;font-size:.95rem}
+  .outline .h1{font-family:"Sora",sans-serif;font-weight:800;color:var(--navy);font-size:1.08rem}
+  .outline .h2{font-weight:800;color:var(--navy);margin-top:14px}
+  .outline .h3{color:#3c4f70;padding-left:18px}
+  .outline .faq{color:#3c4f70;padding-left:18px}
+  .outline .lvl{font-size:.68rem;font-weight:800;color:var(--blue);background:var(--sky);border-radius:5px;
+    padding:2px 6px;margin-right:8px;vertical-align:2px}
+
+  /* ---------- About / footer ---------- */
+  .about{margin:44px 0 0;background:linear-gradient(135deg,var(--navy),var(--navy2));border-radius:20px;
+    color:#fff;padding:34px;display:grid;grid-template-columns:1fr auto;gap:26px;align-items:center}
+  .about h2{color:#fff;font-size:1.5rem;margin-bottom:10px}
+  .about p{color:#b9d0f2;line-height:1.7;margin:0;max-width:680px}
+  .about .facts{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}
+  .about .fact{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.2);border-radius:999px;
+    padding:7px 14px;font-size:.84rem;font-weight:700}
+  footer{padding:30px 0 44px;color:var(--muted);font-size:.88rem;line-height:1.7}
+  footer .f-in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:22px}
+  .note-box{display:flex;gap:11px;background:#fff8ec;border:1px solid #f3dfba;border-radius:12px;
+    padding:13px 16px;font-size:.87rem;line-height:1.6;color:#6b4e12;margin-top:16px}
+  .toast{position:fixed;left:50%;bottom:calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    transform:translate(-50%,80px);background:var(--navy);color:#fff;font-weight:800;padding:13px 24px;border-radius:999px;
+    box-shadow:0 14px 34px rgba(10,30,70,.35);transition:transform .3s ease;z-index:50;font-size:.92rem;pointer-events:none}
+  .toast.show{transform:translate(-50%,0)}
+
+  @media (max-width:900px){
+    .grid{grid-template-columns:1fr}
+    .sticky{position:static}
+    .hero-tools{grid-template-columns:1fr}
+    .metrics{grid-template-columns:repeat(2,1fr)}
+    .about{grid-template-columns:1fr;padding:26px 22px}
+  }
+  @media (max-width:560px){
+    .wrap{padding:0 14px}
+    .hero-in{padding-top:38px;padding-bottom:30px}
+    .tabs{overflow:visible}
+    .tab{flex:1 1 0;min-width:0;padding:10px 6px;font-size:.8rem;line-height:1.25;text-align:center}
+    .tab .num{width:20px;height:20px;font-size:.72rem}
+    .metrics{grid-template-columns:1fr 1fr;gap:10px}
+    .metric{padding:14px}.metric .m-value{font-size:1.3rem}
+    .row2{grid-template-columns:1fr}
+    .tab{font-size:.86rem;padding:12px 12px}
+    .card,.out-card{padding:18px 16px}
+    .gap-table{font-size:.82rem}
+    .gap-table th,.gap-table td{padding:9px 5px}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <div class="wrap hero-in">
+    <span class="badge"><span class="dot"></span> Portfolio project · Stockholm, Sweden</span>
+    <h1>AI Marketing <span class="accent">Toolkit</span></h1>
+    <p class="byline">Built by Odai Bittar — Marketing Manager + AI Product</p>
+    <p class="lead">Three working B2B marketing tools in one place: generate campaign content in English, Swedish or Arabic, analyze campaign performance and competitors, and plan SEO keywords with ready-to-use titles and outlines.</p>
+    <div class="hero-cta">
+      <button class="btn btn-primary" data-goto="content">Try the tools
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 4v16m0 0 6-6m-6 6-6-6"/></svg>
+      </button>
+      <a class="btn btn-ghost" href="https://www.linkedin.com/in/odai-bittar" target="_blank" rel="noopener">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
+        linkedin.com/in/odai-bittar
+      </a>
+    </div>
+    <div class="hero-tools">
+      <button class="hero-tool" data-goto="content">
+        <span class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span>
+        <h3>1 · B2B Content Generator</h3>
+        <p>LinkedIn post, ad copy, email and product description from one brief — EN / SV / AR.</p>
+        <span class="go">Open tool →</span>
+      </button>
+      <button class="hero-tool" data-goto="analyzer">
+        <span class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>
+        <h3>2 · Campaign &amp; Competitor Analyzer</h3>
+        <p>CTR, CPC, CPA and ROAS with benchmarks, recommendations and a competitor scorecard.</p>
+        <span class="go">Open tool →</span>
+      </button>
+      <button class="hero-tool" data-goto="seo">
+        <span class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span>
+        <h3>3 · SEO &amp; Keywords Tool</h3>
+        <p>Keyword clusters by search intent, title &amp; meta suggestions and a full content outline.</p>
+        <span class="go">Open tool →</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ================= TABS ================= -->
+<nav class="tabbar" aria-label="Tools">
+  <div class="wrap">
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" id="tab-content" aria-selected="true" aria-controls="panel-content" data-tab="content"><span class="num">1</span>Content Generator</button>
+      <button class="tab" role="tab" id="tab-analyzer" aria-selected="false" aria-controls="panel-analyzer" data-tab="analyzer"><span class="num">2</span>Campaign Analyzer</button>
+      <button class="tab" role="tab" id="tab-seo" aria-selected="false" aria-controls="panel-seo" data-tab="seo"><span class="num">3</span>SEO &amp; Keywords</button>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- ================= TOOL 1: CONTENT ================= -->
+<section class="panel active" id="panel-content" role="tabpanel" aria-labelledby="tab-content">
+  <div class="panel-head">
+    <h2>B2B Content Generator</h2>
+    <p>Describe your offer once and get four ready-to-edit assets: a LinkedIn post, ad copy, a cold/warm email, and a product description. Generation is rule-based with structured templates — it runs entirely in your browser, and every result is a starting draft you should adapt to your brand.</p>
+  </div>
+  <div class="grid">
+    <div class="card sticky">
+      <h3>Your brief</h3>
+      <p class="sub">The more specific the benefit, the stronger the copy.</p>
+
+      <label for="c-product">Product or service</label>
+      <input type="text" id="c-product" value="AI-powered inventory forecasting platform" placeholder="e.g. CRM for construction companies">
+
+      <label for="c-audience">Target audience</label>
+      <input type="text" id="c-audience" value="operations managers at mid-size distributors" placeholder="e.g. CFOs at SaaS companies with 50–200 staff">
+
+      <label for="c-benefit">Main benefit <span class="hint">(with a number if you have one)</span></label>
+      <input type="text" id="c-benefit" value="cut stockouts by up to 40% while reducing excess inventory" placeholder="e.g. save 10 hours a week on reporting">
+
+      <label for="c-pain">Pain point it solves <span class="hint">(optional)</span></label>
+      <input type="text" id="c-pain" value="forecasting demand in spreadsheets that are outdated before the week ends" placeholder="e.g. chasing invoices manually every month">
+
+      <label for="c-cta">Call to action</label>
+      <input type="text" id="c-cta" value="Book a 20-minute demo" placeholder="e.g. Start your free trial">
+
+      <label>Language of the output</label>
+      <div class="seg" id="c-lang" role="group" aria-label="Output language">
+        <button type="button" data-lang="en" aria-pressed="true">English</button>
+        <button type="button" data-lang="sv" aria-pressed="false">Svenska</button>
+        <button type="button" data-lang="ar" aria-pressed="false">العربية</button>
+      </div>
+
+      <label for="c-tone">Tone</label>
+      <select id="c-tone">
+        <option value="professional">Professional — credible and clear</option>
+        <option value="bold">Bold — direct and confident</option>
+        <option value="friendly">Friendly — warm and human</option>
+        <option value="data">Data-driven — numbers first</option>
+      </select>
+
+      <div class="actions">
+        <button class="btn btn-primary" id="c-generate">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg>
+          Generate content
+        </button>
+        <button class="btn btn-light" id="c-variant" title="Same brief, different angle">↻ New variation</button>
+      </div>
+      <p class="hint" style="margin-top:12px">Tip: write the brief in the language you select for the best result. <span id="c-variant-label"></span></p>
+    </div>
+
+    <div id="c-outputs" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- ================= TOOL 2: ANALYZER ================= -->
+<section class="panel" id="panel-analyzer" role="tabpanel" aria-labelledby="tab-analyzer">
+  <div class="panel-head">
+    <h2>Campaign &amp; Competitor Analyzer</h2>
+    <p>Enter your campaign numbers to get CTR, CPC, CPA, ROAS and conversion rate — scored against indicative B2B reference ranges, with concrete next steps. Then benchmark yourself against competitors on six dimensions.</p>
+  </div>
+
+  <div class="grid">
+    <div class="card sticky">
+      <h3>Campaign numbers</h3>
+      <p class="sub">From Google Ads, LinkedIn Ads, Meta or any channel. Leave a field at 0 if you don't have it.</p>
+      <div class="row2">
+        <div>
+          <label for="a-currency">Currency</label>
+          <select id="a-currency">
+            <option value="€">EUR (€)</option>
+            <option value="kr" selected>SEK (kr)</option>
+            <option value="$">USD ($)</option>
+            <option value="£">GBP (£)</option>
+          </select>
+        </div>
+        <div>
+          <label for="a-channel">Channel</label>
+          <select id="a-channel">
+            <option value="search">Search ads</option>
+            <option value="linkedin">LinkedIn ads</option>
+            <option value="social">Social ads (Meta etc.)</option>
+            <option value="display">Display / programmatic</option>
+          </select>
+        </div>
+      </div>
+      <div class="row2">
+        <div><label for="a-impressions">Impressions</label><input type="number" id="a-impressions" value="48200" min="0"></div>
+        <div><label for="a-clicks">Clicks</label><input type="number" id="a-clicks" value="1930" min="0"></div>
+      </div>
+      <div class="row2">
+        <div><label for="a-spend">Ad spend</label><input type="number" id="a-spend" value="24500" min="0"></div>
+        <div><label for="a-conversions">Conversions</label><input type="number" id="a-conversions" value="86" min="0"></div>
+      </div>
+      <label for="a-revenue">Revenue from conversions</label>
+      <input type="number" id="a-revenue" value="118000" min="0">
+      <div class="actions">
+        <button class="btn btn-primary" id="a-analyze">Analyze campaign</button>
+      </div>
+      <div class="note-box">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2.2" stroke-linecap="round" style="flex:none;margin-top:1px"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M12 11v5"/></svg>
+        <span>Benchmarks are indicative B2B reference ranges for orientation — real targets depend on your industry, deal size and market. Nothing you enter leaves your browser.</span>
+      </div>
+    </div>
+
+    <div>
+      <div id="a-verdict"></div>
+      <div class="metrics" id="a-metrics"></div>
+      <div class="out-card">
+        <div class="out-head"><h3>Recommendations</h3><span class="tag">Next steps</span></div>
+        <ul class="recs" id="a-recs"></ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Competitor scorecard -->
+  <div class="panel-head" style="margin-top:44px">
+    <h2 style="font-size:1.5rem">Competitor scorecard</h2>
+    <p>Score yourself and up to four competitors from 0–10 on each dimension (your honest assessment from their website, ads and content). The ranking and gap analysis update instantly.</p>
+  </div>
+  <div class="card" style="margin-bottom:16px">
+    <div class="comp-grid" id="comp-inputs"></div>
+    <div class="actions">
+      <button class="btn btn-light" id="comp-add">+ Add competitor</button>
+    </div>
+  </div>
+  <div class="grid" style="grid-template-columns:1fr 1fr">
+    <div class="out-card" style="margin:0">
+      <div class="out-head"><h3>Ranking</h3><span class="tag">Total / 60</span></div>
+      <div id="comp-ranking"></div>
+    </div>
+    <div class="out-card" style="margin:0">
+      <div class="out-head"><h3>Where you stand</h3><span class="tag">Gap vs best rival</span></div>
+      <div id="comp-gaps"></div>
+      <ul class="recs" id="comp-recs" style="margin-top:16px"></ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TOOL 3: SEO ================= -->
+<section class="panel" id="panel-seo" role="tabpanel" aria-labelledby="tab-seo">
+  <div class="panel-head">
+    <h2>SEO &amp; Keywords Tool</h2>
+    <p>Enter a topic and market to get keyword clusters grouped by search intent, title and meta description suggestions with character counts, and a complete content outline. Clusters are generated from proven modifier patterns — validate volumes in your keyword tool of choice before publishing.</p>
+  </div>
+  <div class="grid">
+    <div class="card sticky">
+      <h3>Topic &amp; market</h3>
+      <p class="sub">Use the phrase your customer would actually type into Google.</p>
+      <label for="s-keyword">Keyword or topic</label>
+      <input type="text" id="s-keyword" value="inventory forecasting software" placeholder="e.g. redovisning för småföretag">
+      <label for="s-market">Target market</label>
+      <select id="s-market">
+        <option value="global-en">Global — English</option>
+        <option value="se">Sweden — Svenska</option>
+        <option value="se-en">Sweden — English</option>
+        <option value="mena">MENA — العربية</option>
+        <option value="uk">United Kingdom — English</option>
+        <option value="us">United States — English</option>
+      </select>
+      <label for="s-type">Page type</label>
+      <select id="s-type">
+        <option value="landing">Product / landing page</option>
+        <option value="guide">Guide / blog article</option>
+        <option value="comparison">Comparison page</option>
+      </select>
+      <label for="s-brand">Brand name <span class="hint">(optional, used in titles)</span></label>
+      <input type="text" id="s-brand" value="" placeholder="e.g. YourBrand">
+      <div class="actions">
+        <button class="btn btn-primary" id="s-generate">Build keyword plan</button>
+      </div>
+      <p class="hint" style="margin-top:12px">Click any keyword chip to copy it.</p>
+    </div>
+
+    <div id="s-outputs" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section class="about">
+  <div>
+    <h2>About the builder</h2>
+    <p>I'm Odai Bittar, a Marketing Manager based in Stockholm working at the intersection of B2B marketing and AI products. This toolkit is a portfolio project: the same thinking I apply to campaigns — clear briefs, measurable results, and content in the customer's language — packaged into tools anyone can use.</p>
+    <div class="facts">
+      <span class="fact">B2B Marketing</span>
+      <span class="fact">AI Products</span>
+      <span class="fact">SEO</span>
+      <span class="fact">EN · SV · AR · RU</span>
+      <span class="fact">Stockholm</span>
+    </div>
+  </div>
+  <a class="btn btn-primary" href="https://www.linkedin.com/in/odai-bittar" target="_blank" rel="noopener" style="justify-content:center">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
+    Connect on LinkedIn
+  </a>
+</section>
+
+<footer>
+  <div class="f-in">
+    <span><strong style="color:var(--navy)">AI Marketing Toolkit</strong> — built by Odai Bittar, Stockholm.</span>
+    <span>Rule-based generation · runs 100% in your browser · no data is collected or sent anywhere.</span>
+  </div>
+</footer>
+</main>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+"use strict";
+/* ================= helpers ================= */
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function cap(s){s=String(s||"").trim();return s?s.charAt(0).toUpperCase()+s.slice(1):s}
+function num(id){var v=parseFloat($(id).value);return isNaN(v)||v<0?0:v}
+var toastTimer=null;
+function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");
+  clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show")},2200)}
+function copyText(text,btn){
+  function done(){toast("Copied to clipboard");
+    if(btn){var old=btn.innerHTML;btn.classList.add("copied");btn.innerHTML="✓ Copied";
+      setTimeout(function(){btn.classList.remove("copied");btn.innerHTML=old},1600)}}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done).catch(function(){fallback()});
+  }else fallback();
+  function fallback(){var ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";
+    document.body.appendChild(ta);ta.select();try{document.execCommand("copy")}catch(e){}
+    document.body.removeChild(ta);done()}
+}
+var copyIcon='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>';
+function outCard(title,tag,body,dir,extra){
+  return '<div class="out-card"><div class="out-head"><h3>'+esc(title)+'</h3>'+
+    '<span style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">'+(extra||"")+
+    '<span class="tag">'+esc(tag)+'</span>'+
+    '<button class="copy-btn" data-copy>'+copyIcon+' Copy</button></span></div>'+
+    '<div class="out-body"'+(dir?' dir="'+dir+'"':"")+'>'+esc(body)+'</div></div>';
+}
+function bindCopy(container){
+  container.querySelectorAll("[data-copy]").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var card=btn.closest(".out-card,.serp");
+      var body=card.querySelector(".out-body,.s-copy-src");
+      copyText(body?body.textContent:"",btn);
+    });
+  });
+}
+
+/* ================= tabs ================= */
+function showTab(name,scroll){
+  document.querySelectorAll(".tab").forEach(function(t){
+    t.setAttribute("aria-selected",t.dataset.tab===name?"true":"false")});
+  document.querySelectorAll(".panel").forEach(function(p){
+    p.classList.toggle("active",p.id==="panel-"+name)});
+  if(scroll){document.querySelector(".tabbar").scrollIntoView({behavior:"smooth"})}
+}
+document.querySelectorAll(".tab").forEach(function(t){
+  t.addEventListener("click",function(){showTab(t.dataset.tab,false)})});
+document.querySelectorAll("[data-goto]").forEach(function(b){
+  b.addEventListener("click",function(){showTab(b.dataset.goto,true)})});
+
+/* ================================================================
+   TOOL 1 — CONTENT GENERATOR (rule-based templates, EN/SV/AR)
+================================================================ */
+var contentLang="en", variant=0;
+$("c-lang").querySelectorAll("button").forEach(function(b){
+  b.addEventListener("click",function(){
+    contentLang=b.dataset.lang;
+    $("c-lang").querySelectorAll("button").forEach(function(x){
+      x.setAttribute("aria-pressed",x===b?"true":"false")});
+    generateContent();
+  });
+});
+
+var T={
+en:{
+  hooks:{
+    professional:["Most {aud} I talk to share the same frustration: {pain}.","A question for {aud}: how much time does {pain} cost you every month?","There's a quieter, smarter way to work — and it starts with fixing {pain}."],
+    bold:["Stop {painGerund}. Seriously.","Your competitors already fixed this. {painCap} is costing you deals.","{painCap} isn't a process problem. It's a profit problem."],
+    friendly:["If {pain} sounds familiar, you're not alone — almost every {audSing} we meet says the same.","Here's something we hear from {aud} all the time: {pain}.","A small change that makes a big difference for {aud}:"],
+    data:["The numbers are clear: {pain} quietly eats margin every single week.","We measured it. For {aud}, {pain} is one of the most expensive habits in the business.","Data point worth your attention: {aud} lose hours every week to {pain}."]
+  },
+  linkedinBody:[
+    "That's exactly why we built {prod} — designed to help you {benefit}.\n\nNo rip-and-replace. No six-month implementation. Just a focused tool that does one job exceptionally well, for teams like yours.",
+    "Meet {prod}: built specifically for {aud} who want to {benefit}.\n\nIt plugs into the way you already work, so your team sees value in days — not quarters.",
+    "The fix isn't more headcount. It's {prod}, built to help {aud} {benefit} — without adding complexity to an already full week."
+  ],
+  linkedinCta:["👉 {cta} and see what it looks like for your team.","👉 {cta} — it takes less time than your next status meeting.","👉 Curious? {cta} and judge for yourself."],
+  question:["What's the biggest operational headache on your plate right now?","How is your team handling this today?","Agree or disagree? I'd genuinely like to hear your take."],
+  hashtags:"#B2B #Marketing #AI #Productivity #Growth",
+  adHeadlines:["{prodCap} for {audCap}","{benefitCap} — Here's How","Built for {audCap}. Priced for Reality."],
+  adPrimary:[
+    "Still {painGerund}? {prodCap} helps {aud} {benefit}. See it in action — {ctaLower}.",
+    "{audCap}: {benefitCap} with {prod}. No long implementation, no bloated feature list. {cta}.",
+    "Your team deserves better tools. {prodCap} was built for {aud} who want to {benefit}. {cta} today."
+  ],
+  adDesc:["Purpose-built for {aud}. Fast setup, clear pricing, real support.","Join teams already seeing results. {cta} — no commitment required.","One focused tool. Measurable results. {cta}."],
+  emailSubjects:["Quick idea for {audShort}","{benefitCap} — worth 20 minutes?","How {aud} are fixing {painShort}","A simpler way to {benefitShort}"],
+  emailBody:[
+    "Hi {{firstName}},\n\nMost {aud} I speak with are still {painGerund} — and paying for it in time, margin, or both.\n\nWe built {prod} to change that. It helps teams like yours {benefit}, without a long implementation or another bloated platform to manage.\n\nWorth a look? {cta} and I'll show you exactly how it would work for your team — no pressure, no generic pitch deck.\n\nBest regards,\n{{yourName}}",
+    "Hi {{firstName}},\n\nI'll keep this short. If {pain} is on your list of frustrations, {prod} was built for you.\n\nIt's designed for {aud} who want to {benefit} — and most teams are up and running within days.\n\n{cta}, and I'll walk you through it personally.\n\nBest,\n{{yourName}}",
+    "Hi {{firstName}},\n\nQuick question: what would it mean for your team to {benefit}?\n\nThat's the outcome {prod} delivers for {aud} — replacing {pain} with a process that actually scales.\n\nOpen to a brief intro? {cta}.\n\nKind regards,\n{{yourName}}"
+  ],
+  productDesc:[
+    "{prodCap} is built for {aud} who are done with {pain}. It helps you {benefit}, with a setup measured in days and an interface your team will actually enjoy using. Focused features, transparent pricing, and support from people who understand your industry — that's the whole pitch.",
+    "Meet {prod}: the focused way for {aud} to {benefit}. Instead of {pain}, you get a clear, reliable process that scales with your business. No bloated feature lists, no six-month rollouts — just results you can measure from week one.",
+    "Designed with {aud} in mind, {prod} turns {pain} into a solved problem. Teams use it to {benefit} while keeping full visibility and control. Start small, prove the value, then scale — {ctaLower} to see how."
+  ],
+  labels:{linkedin:"LinkedIn post",ad:"Ad copy",email:"Email",desc:"Product description",
+    headline:"Headline",primary:"Primary text",description:"Description",subject:"Subject",chars:"characters"}
+},
+sv:{
+  hooks:{
+    professional:["De flesta {aud} jag pratar med delar samma frustration: {pain}.","En fråga till {aud}: hur mycket tid kostar {pain} er varje månad?","Det finns ett smartare sätt att arbeta — och det börjar med att åtgärda {pain}."],
+    bold:["Sluta med {pain}. På allvar.","Era konkurrenter har redan löst det här. {painCap} kostar er affärer.","{painCap} är inte ett processproblem. Det är ett lönsamhetsproblem."],
+    friendly:["Om {pain} låter bekant är ni inte ensamma — nästan alla {aud} vi träffar säger samma sak.","Det här hör vi från {aud} hela tiden: {pain}.","En liten förändring som gör stor skillnad för {aud}:"],
+    data:["Siffrorna är tydliga: {pain} äter tyst upp marginalen varje vecka.","Vi har mätt det. För {aud} är {pain} en av verksamhetens dyraste vanor.","En siffra värd er uppmärksamhet: {aud} förlorar timmar varje vecka på {pain}."]
+  },
+  linkedinBody:[
+    "Det är precis därför vi byggde {prod} — utformat för att hjälpa er att {benefit}.\n\nInget systembyte. Ingen sex månader lång implementation. Bara ett fokuserat verktyg som gör ett jobb exceptionellt bra, för team som ert.",
+    "Möt {prod}: byggt specifikt för {aud} som vill {benefit}.\n\nDet passar in i ert befintliga arbetssätt, så teamet ser värde på dagar — inte kvartal.",
+    "Lösningen är inte fler anställda. Det är {prod}, byggt för att hjälpa {aud} att {benefit} — utan att lägga till komplexitet i en redan full vecka."
+  ],
+  linkedinCta:["👉 {cta} och se hur det skulle se ut för ert team.","👉 {cta} — det tar mindre tid än ert nästa statusmöte.","👉 Nyfiken? {cta} och bedöm själva."],
+  question:["Vad är den största operativa huvudvärken hos er just nu?","Hur hanterar ert team det här idag?","Håller ni med eller inte? Jag vill verkligen höra er syn."],
+  hashtags:"#B2B #Marknadsföring #AI #Produktivitet #Tillväxt",
+  adHeadlines:["{prodCap} för {audCap}","{benefitCap} — så här gör ni","Byggt för {audCap}. Prissatt för verkligheten."],
+  adPrimary:[
+    "Fortfarande {pain}? {prodCap} hjälper {aud} att {benefit}. Se det i praktiken — {ctaLower}.",
+    "{audCap}: {benefit} med {prod}. Ingen lång implementation, ingen uppblåst funktionslista. {cta}.",
+    "Ert team förtjänar bättre verktyg. {prodCap} är byggt för {aud} som vill {benefit}. {cta} idag."
+  ],
+  adDesc:["Specialbyggt för {aud}. Snabb start, tydlig prissättning, riktig support.","Anslut er till team som redan ser resultat. {cta} — utan förpliktelser.","Ett fokuserat verktyg. Mätbara resultat. {cta}."],
+  emailSubjects:["En snabb idé för {audShort}","{benefitCap} — värt 20 minuter?","Så löser {aud} {painShort}","Ett enklare sätt att {benefitShort}"],
+  emailBody:[
+    "Hej {{förnamn}},\n\nDe flesta {aud} jag pratar med håller fortfarande på med {pain} — och betalar för det i tid, marginal eller båda.\n\nVi byggde {prod} för att ändra på det. Det hjälper team som ert att {benefit}, utan lång implementation eller ännu en uppblåst plattform att hantera.\n\nVärt en titt? {cta} så visar jag exakt hur det skulle fungera för ert team — utan press och utan generisk säljpitch.\n\nMed vänliga hälsningar,\n{{dittNamn}}",
+    "Hej {{förnamn}},\n\nJag håller det kort. Om {pain} finns på er frustrationslista är {prod} byggt för er.\n\nDet är utformat för {aud} som vill {benefit} — och de flesta team är igång inom några dagar.\n\n{cta} så går jag igenom det personligen med er.\n\nVänligen,\n{{dittNamn}}",
+    "Hej {{förnamn}},\n\nEn snabb fråga: vad skulle det betyda för ert team att {benefit}?\n\nDet är resultatet {prod} levererar till {aud} — och ersätter {pain} med en process som faktiskt skalar.\n\nÖppna för en kort introduktion? {cta}.\n\nMed vänliga hälsningar,\n{{dittNamn}}"
+  ],
+  productDesc:[
+    "{prodCap} är byggt för {aud} som är klara med {pain}. Det hjälper er att {benefit}, med en start som mäts i dagar och ett gränssnitt teamet faktiskt gillar att använda. Fokuserade funktioner, transparent prissättning och support från personer som förstår er bransch — det är hela pitchen.",
+    "Möt {prod}: det fokuserade sättet för {aud} att {benefit}. I stället för {pain} får ni en tydlig, pålitlig process som skalar med verksamheten. Inga uppblåsta funktionslistor, inga sexmånadersprojekt — bara resultat ni kan mäta från vecka ett.",
+    "Utformat med {aud} i åtanke förvandlar {prod} {pain} till ett löst problem. Team använder det för att {benefit} med full insyn och kontroll. Börja smått, bevisa värdet, skala sedan — {ctaLower} för att se hur."
+  ],
+  labels:{linkedin:"LinkedIn-inlägg",ad:"Annonscopy",email:"E-post",desc:"Produktbeskrivning",
+    headline:"Rubrik",primary:"Primärtext",description:"Beskrivning",subject:"Ämne",chars:"tecken"}
+},
+ar:{
+  hooks:{
+    professional:["معظم {aud} الذين أتحدث معهم يشاركونني الإحباط نفسه: {pain}.","سؤال إلى {aud}: كم من الوقت يكلّفكم {pain} كل شهر؟","هناك طريقة أذكى للعمل — وتبدأ بمعالجة {pain}."],
+    bold:["توقفوا عن {pain}. بجدية.","منافسوكم حلّوا هذه المشكلة بالفعل. {painCap} يكلّفكم صفقات حقيقية.","{painCap} ليست مشكلة إجراءات. إنها مشكلة ربحية."],
+    friendly:["إذا بدا {pain} مألوفًا لكم، فلستم وحدكم — فمعظم {aud} الذين نقابلهم يقولون الشيء نفسه.","هذا ما نسمعه من {aud} باستمرار: {pain}.","تغيير صغير يصنع فرقًا كبيرًا لدى {aud}:"],
+    data:["الأرقام واضحة: {pain} يلتهم هامش الربح بهدوء كل أسبوع.","قمنا بالقياس. بالنسبة إلى {aud}، يُعد {pain} من أغلى العادات في العمل.","رقم يستحق انتباهكم: {aud} يخسرون ساعات كل أسبوع بسبب {pain}."]
+  },
+  linkedinBody:[
+    "لهذا السبب تحديدًا بنينا {prod} — مصمم لمساعدتكم على {benefit}.\n\nلا استبدال كامل للأنظمة. لا تنفيذ يستغرق ستة أشهر. فقط أداة مركزة تؤدي مهمة واحدة بإتقان، لفرق مثل فريقكم.",
+    "تعرّفوا على {prod}: مصمم خصيصًا لـ{aud} الراغبين في {benefit}.\n\nينسجم مع طريقة عملكم الحالية، ليرى فريقكم القيمة خلال أيام — لا أرباع سنة.",
+    "الحل ليس توظيف المزيد. الحل هو {prod}، المصمم لمساعدة {aud} على {benefit} — دون إضافة تعقيد إلى أسبوع مزدحم أصلًا."
+  ],
+  linkedinCta:["👉 {cta} وشاهدوا كيف سيبدو ذلك لفريقكم.","👉 {cta} — سيستغرق وقتًا أقل من اجتماعكم القادم.","👉 فضوليون؟ {cta} واحكموا بأنفسكم."],
+  question:["ما أكبر صداع تشغيلي يواجهكم حاليًا؟","كيف يتعامل فريقكم مع هذا اليوم؟","توافقون أم لا؟ أود سماع رأيكم بصدق."],
+  hashtags:"#تسويق #أعمال #ذكاء_اصطناعي #إنتاجية #نمو",
+  adHeadlines:["{prodCap} لـ{audCap}","{benefitCap} — إليكم الطريقة","مصمم لـ{audCap}. بسعر يناسب الواقع."],
+  adPrimary:[
+    "ما زلتم تعانون من {pain}؟ {prodCap} يساعد {aud} على {benefit}. شاهدوه عمليًا — {ctaLower}.",
+    "{audCap}: {benefit} مع {prod}. لا تنفيذ طويل، ولا قائمة ميزات منتفخة. {cta}.",
+    "فريقكم يستحق أدوات أفضل. {prodCap} مصمم لـ{aud} الراغبين في {benefit}. {cta} اليوم."
+  ],
+  adDesc:["مصمم خصيصًا لـ{aud}. إعداد سريع، تسعير واضح، دعم حقيقي.","انضموا إلى فرق ترى النتائج بالفعل. {cta} — دون أي التزام.","أداة مركزة واحدة. نتائج قابلة للقياس. {cta}."],
+  emailSubjects:["فكرة سريعة لـ{audShort}","{benefitCap} — هل يستحق 20 دقيقة؟","كيف يحل {aud} مشكلة {painShort}","طريقة أبسط لـ{benefitShort}"],
+  emailBody:[
+    "مرحبًا {{الاسم}}،\n\nمعظم {aud} الذين أتحدث معهم ما زالوا يعانون من {pain} — ويدفعون ثمن ذلك وقتًا أو هامش ربح أو كليهما.\n\nبنينا {prod} لتغيير ذلك. يساعد فرقًا مثل فريقكم على {benefit}، دون تنفيذ طويل أو منصة منتفخة أخرى لإدارتها.\n\nهل يستحق نظرة؟ {cta} وسأريكم بالضبط كيف سيعمل لفريقكم — دون ضغط ودون عروض تقديمية عامة.\n\nمع أطيب التحيات،\n{{اسمك}}",
+    "مرحبًا {{الاسم}}،\n\nسأختصر. إذا كان {pain} ضمن قائمة إحباطاتكم، فإن {prod} مصمم لكم.\n\nإنه مصمم لـ{aud} الراغبين في {benefit} — ومعظم الفرق تبدأ العمل خلال أيام.\n\n{cta}، وسأستعرضه معكم شخصيًا.\n\nتحياتي،\n{{اسمك}}",
+    "مرحبًا {{الاسم}}،\n\nسؤال سريع: ماذا سيعني لفريقكم أن {benefit}؟\n\nهذه هي النتيجة التي يقدمها {prod} لـ{aud} — مستبدلًا {pain} بعملية قابلة للتوسع فعليًا.\n\nهل أنتم منفتحون على تعريف قصير؟ {cta}.\n\nمع التقدير،\n{{اسمك}}"
+  ],
+  productDesc:[
+    "{prodCap} مصمم لـ{aud} الذين سئموا من {pain}. يساعدكم على {benefit}، مع إعداد يُقاس بالأيام وواجهة سيحب فريقكم استخدامها فعلًا. ميزات مركزة، تسعير شفاف، ودعم من أشخاص يفهمون قطاعكم — هذا هو العرض كاملًا.",
+    "تعرّفوا على {prod}: الطريقة المركزة لـ{aud} من أجل {benefit}. بدلًا من {pain}، تحصلون على عملية واضحة وموثوقة تتوسع مع أعمالكم. لا قوائم ميزات منتفخة، ولا مشاريع من ستة أشهر — فقط نتائج يمكن قياسها من الأسبوع الأول.",
+    "مصمم مع وضع {aud} في الاعتبار، يحوّل {prod} مشكلة {pain} إلى مشكلة محلولة. تستخدمه الفرق من أجل {benefit} مع رؤية وتحكم كاملين. ابدأوا صغيرًا، أثبتوا القيمة، ثم توسعوا — {ctaLower} لمعرفة كيف."
+  ],
+  labels:{linkedin:"منشور لينكدإن",ad:"نص إعلاني",email:"بريد إلكتروني",desc:"وصف المنتج",
+    headline:"العنوان",primary:"النص الأساسي",description:"الوصف",subject:"الموضوع",chars:"حرف"}
+}
+};
+
+function shortPhrase(s,n){
+  var stop=["at","for","with","in","on","of","the","a","an","to","and","while","that","hos","för","med","i","på","av","och","som","لدى","في","مع","من","إلى","و"];
+  var words=String(s).trim().split(/\s+/).slice(0,n);
+  while(words.length>1&&stop.indexOf(words[words.length-1].toLowerCase())>-1)words.pop();
+  return words.join(" ");
+}
+function fill(tpl,vars){
+  return tpl.replace(/\{(\w+)\}/g,function(m,k){return vars[k]!=null?vars[k]:m});
+}
+function generateContent(){
+  var lang=contentLang, t=T[lang], tone=$("c-tone").value;
+  var prod=$("c-product").value.trim()||"our platform";
+  var aud=$("c-audience").value.trim()||"B2B teams";
+  var benefit=$("c-benefit").value.trim()||"work faster with less manual effort";
+  var pain=$("c-pain").value.trim()||"manual, repetitive work";
+  var cta=$("c-cta").value.trim()||"Book a demo";
+  var v=variant%3;
+  var vars={
+    prod:prod, prodCap:cap(prod), aud:aud, audCap:cap(aud),
+    audSing:aud.replace(/s\b/,""), audShort:shortPhrase(aud,3),
+    benefit:benefit, benefitCap:cap(benefit),
+    benefitShort:shortPhrase(benefit,5),
+    pain:pain, painCap:cap(pain), painShort:shortPhrase(pain,4),
+    painGerund:pain, cta:cta, ctaLower:cta.charAt(0).toLowerCase()+cta.slice(1)
+  };
+  var hooks=t.hooks[tone]||t.hooks.professional;
+  var linkedin=fill(hooks[v],vars)+"\n\n"+fill(t.linkedinBody[v],vars)+"\n\n"+
+    fill(t.linkedinCta[v],vars)+"\n\n"+t.question[v]+"\n\n"+t.hashtags;
+  var ad=t.labels.headline+": "+fill(t.adHeadlines[v],vars)+"\n\n"+
+    t.labels.primary+": "+fill(t.adPrimary[v],vars)+"\n\n"+
+    t.labels.description+": "+fill(t.adDesc[v],vars);
+  var email=t.labels.subject+": "+fill(t.emailSubjects[v],vars)+"\n\n"+fill(t.emailBody[v],vars);
+  var desc=fill(t.productDesc[v],vars);
+  var dir=lang==="ar"?"rtl":null;
+  var langTag={en:"EN",sv:"SV",ar:"AR"}[lang]+" · "+tone;
+  function cc(s){return '<span class="charcount">'+s.length+" "+t.labels.chars+"</span>"}
+  $("c-outputs").innerHTML=
+    outCard(t.labels.linkedin,langTag,linkedin,dir,cc(linkedin))+
+    outCard(t.labels.ad,langTag,ad,dir,cc(ad))+
+    outCard(t.labels.email,langTag,email,dir,cc(email))+
+    outCard(t.labels.desc,langTag,desc,dir,cc(desc));
+  bindCopy($("c-outputs"));
+  $("c-variant-label").textContent="Showing variation "+(v+1)+" of 3.";
+}
+$("c-generate").addEventListener("click",generateContent);
+$("c-variant").addEventListener("click",function(){variant++;generateContent()});
+["c-product","c-audience","c-benefit","c-pain","c-cta"].forEach(function(id){
+  $(id).addEventListener("input",generateContent)});
+$("c-tone").addEventListener("change",generateContent);
+
+/* ================================================================
+   TOOL 2 — CAMPAIGN ANALYZER
+================================================================ */
+var BENCH={
+  search:{ctr:[2,5],cvr:[3,8],label:"Search ads"},
+  linkedin:{ctr:[0.4,0.9],cvr:[5,12],label:"LinkedIn ads"},
+  social:{ctr:[0.7,1.5],cvr:[2,6],label:"Social ads"},
+  display:{ctr:[0.1,0.35],cvr:[0.5,2],label:"Display"}
+};
+function fmtMoney(n,cur){
+  var s=n>=1000?Math.round(n).toLocaleString("en-US"):n.toFixed(2);
+  return cur==="kr"?s+" kr":cur+s;
+}
+function grade(value,lo,hi){
+  if(value>=hi)return{cls:"good",txt:"Strong",score:100};
+  if(value>=lo)return{cls:"ok",txt:"In range",score:65+Math.round(30*(value-lo)/Math.max(hi-lo,0.0001))};
+  if(value>0)return{cls:"bad",txt:"Below range",score:Math.max(8,Math.round(55*value/lo))};
+  return{cls:"bad",txt:"No data",score:0};
+}
+function analyze(){
+  var cur=$("a-currency").value, channel=$("a-channel").value, b=BENCH[channel];
+  var imp=num("a-impressions"), clicks=num("a-clicks"), spend=num("a-spend"),
+      conv=num("a-conversions"), rev=num("a-revenue");
+  var ctr=imp>0?clicks/imp*100:0;
+  var cpc=clicks>0?spend/clicks:0;
+  var cpa=conv>0?spend/conv:0;
+  var roas=spend>0?rev/spend:0;
+  var cvr=clicks>0?conv/clicks*100:0;
+  var aov=conv>0?rev/conv:0;
+  var profit=rev-spend;
+
+  var gCtr=grade(ctr,b.ctr[0],b.ctr[1]);
+  var gCvr=grade(cvr,b.cvr[0],b.cvr[1]);
+  var gRoas=roas>=4?{cls:"good",txt:"Strong",score:100}:roas>=2?{cls:"ok",txt:"Healthy",score:70}:
+            roas>=1?{cls:"ok",txt:"Break-even zone",score:45}:roas>0?{cls:"bad",txt:"Losing money",score:15}:
+            {cls:"bad",txt:"No data",score:0};
+  var cpaRatio=aov>0?cpa/aov*100:0;
+  var gCpa=conv===0?{cls:"bad",txt:"No conversions",score:0}:
+           cpaRatio<=25?{cls:"good",txt:"Efficient",score:95}:
+           cpaRatio<=50?{cls:"ok",txt:"Workable",score:65}:
+           cpaRatio<100?{cls:"bad",txt:"Expensive",score:35}:{cls:"bad",txt:"Above order value",score:10};
+
+  function metric(label,value,note,g){
+    return '<div class="metric"><div class="m-label">'+label+'</div><div class="m-value">'+value+'</div>'+
+      '<div class="m-note">'+note+'</div><span class="pill '+g.cls+'">'+g.txt+'</span>'+
+      '<div class="scorebar"><i style="width:'+g.score+'%"></i></div></div>';
+  }
+  $("a-metrics").innerHTML=
+    metric("CTR — click-through rate",ctr.toFixed(2)+"%",
+      "Indicative "+b.label+" range: "+b.ctr[0]+"–"+b.ctr[1]+"%. "+clicks.toLocaleString()+" clicks from "+imp.toLocaleString()+" impressions.",gCtr)+
+    metric("CPC — cost per click",fmtMoney(cpc,cur),
+      "What each visit costs you. Judge it against conversion rate, not alone.",
+      {cls:cpc>0?"ok":"bad",txt:cpc>0?"Tracked":"No data",score:cpc>0?60:0})+
+    metric("Conversion rate",cvr.toFixed(2)+"%",
+      "Indicative range: "+b.cvr[0]+"–"+b.cvr[1]+"% of clicks converting.",gCvr)+
+    metric("CPA — cost per conversion",fmtMoney(cpa,cur),
+      conv>0?("That's "+cpaRatio.toFixed(0)+"% of your average order value ("+fmtMoney(aov,cur)+")."):"No conversions recorded yet.",gCpa)+
+    metric("ROAS — return on ad spend",roas.toFixed(2)+"×",
+      fmtMoney(rev,cur)+" revenue on "+fmtMoney(spend,cur)+" spend. 1× = break-even before other costs.",gRoas)+
+    metric("Gross profit (rev − spend)",fmtMoney(profit,cur),
+      profit>=0?"Positive before product, staff and overhead costs.":"Negative — this campaign costs more than it returns.",
+      {cls:profit>0?"good":profit===0?"ok":"bad",txt:profit>0?"Profitable":profit===0?"Break-even":"Loss",
+       score:profit>0?Math.min(100,40+roas*15):12});
+
+  var overall=Math.round((gCtr.score+gCvr.score+gRoas.score+gCpa.score)/4);
+  var verdictText=overall>=75?"<strong>Strong campaign.</strong> The fundamentals work — focus on scaling what converts and protecting margins as spend grows.":
+    overall>=50?"<strong>Solid base with clear headroom.</strong> One or two metrics are holding performance back; the fixes below target them in order of impact.":
+    overall>=30?"<strong>Underperforming.</strong> Money is leaking somewhere between impression and conversion. Work through the recommendations before increasing budget.":
+    "<strong>Needs a reset.</strong> Current numbers don't support scaling. Pause, fix targeting and the landing experience, then relaunch small and measure.";
+  $("a-verdict").innerHTML='<div class="verdict"><div class="v-score">'+overall+'<small>/100</small></div><p>'+verdictText+'</p></div>';
+
+  var recs=[];
+  function rec(type,text){recs.push({type:type,text:text})}
+  if(imp===0||clicks===0)rec("warn","Add impressions and clicks to unlock CTR and CPC analysis — without them you can't tell a targeting problem from a landing-page problem.");
+  if(ctr>0&&ctr<b.ctr[0])rec("warn","<strong>CTR "+ctr.toFixed(2)+"% is below the "+b.ctr[0]+"–"+b.ctr[1]+"% reference range.</strong> Tighten audience targeting first, then test new ad angles: lead with the outcome (\"save X hours\"), not the feature list. Refresh creative — fatigue kills CTR fast.");
+  else if(ctr>=b.ctr[1])rec("good","<strong>CTR "+ctr.toFixed(2)+"% beats the reference range.</strong> Your message resonates. Capture the winning angle in a swipe file and reuse it across channels before fatigue sets in.");
+  if(cvr>0&&cvr<b.cvr[0])rec("warn","<strong>Conversion rate "+cvr.toFixed(2)+"% is the bottleneck.</strong> Clicks are arriving but not converting: check message match between ad and landing page, cut form fields to the minimum, and add proof (logos, numbers, a named customer) above the fold.");
+  else if(cvr>=b.cvr[1])rec("good","<strong>Conversion rate "+cvr.toFixed(2)+"% is excellent.</strong> Your landing experience works — the lever now is more qualified traffic, not more page tweaks.");
+  if(conv>0&&cpaRatio>50)rec("warn","<strong>CPA eats "+cpaRatio.toFixed(0)+"% of order value.</strong> Either raise average order value (bundles, annual plans, upsells) or cut acquisition cost via cheaper channels and retargeting before scaling spend.");
+  if(roas>0&&roas<1)rec("warn","<strong>ROAS below 1× means every sale loses money</strong> before other costs. Pause the weakest ad sets, shift budget to exact-match / high-intent audiences, and re-test with a smaller daily cap.");
+  else if(roas>=4)rec("good","<strong>ROAS "+roas.toFixed(2)+"× is strong.</strong> Test scaling budget in 20% steps every few days while watching CPA — scale until marginal CPA, not average CPA, starts climbing.");
+  if(clicks>0&&conv===0)rec("warn","<strong>"+clicks.toLocaleString()+" clicks, zero conversions.</strong> Verify tracking first (test a conversion yourself), then audit the landing page on mobile — most silent killers live there.");
+  if(recs.length<3)rec("info","<strong>Next test to run:</strong> split budget 80/20 between your current best ad and one bold new angle. Kill the loser after ~1,000 impressions per variant; compound winners weekly.");
+  rec("info","<strong>Reporting habit:</strong> track CPA and ROAS weekly by channel, not blended. Blended numbers hide the channel that's quietly draining budget.");
+  var icons={warn:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2.4" stroke-linecap="round"><path d="M12 7v6m0 4h.01M10.3 3.9 2.6 17a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>',
+             good:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#067a4e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>',
+             info:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0067e0" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg>'};
+  $("a-recs").innerHTML=recs.map(function(r){
+    return '<li><span class="ric '+r.type+'">'+icons[r.type]+'</span><span>'+r.text+'</span></li>'}).join("");
+}
+$("a-analyze").addEventListener("click",analyze);
+["a-impressions","a-clicks","a-spend","a-conversions","a-revenue"].forEach(function(id){
+  $(id).addEventListener("input",analyze)});
+$("a-currency").addEventListener("change",analyze);
+$("a-channel").addEventListener("change",analyze);
+
+/* ---------- competitor scorecard ---------- */
+var DIMS=["Website & SEO","Content quality","Social / LinkedIn","Paid advertising","Product & UX","Brand & trust"];
+var competitors=[
+  {name:"Your brand",you:true,scores:[6,7,5,4,7,6]},
+  {name:"Competitor A",you:false,scores:[8,6,7,8,6,8]},
+  {name:"Competitor B",you:false,scores:[5,8,6,3,8,5]}
+];
+function renderCompInputs(){
+  $("comp-inputs").innerHTML=competitors.map(function(c,i){
+    return '<div class="comp-box'+(c.you?" you":"")+'"><div class="comp-top">'+
+      '<input type="text" value="'+esc(c.name)+'" data-comp-name="'+i+'" aria-label="Competitor name">'+
+      (c.you?"":'<button class="icon-btn" data-comp-remove="'+i+'" aria-label="Remove competitor"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>')+
+      '</div>'+DIMS.map(function(d,j){
+        return '<div class="dim-row"><span>'+d+'</span>'+
+          '<input type="number" min="0" max="10" step="0.5" value="'+c.scores[j]+'" data-comp-score="'+i+":"+j+'" aria-label="'+esc(c.name)+" "+d+'"></div>';
+      }).join("")+'</div>';
+  }).join("");
+  $("comp-inputs").querySelectorAll("[data-comp-name]").forEach(function(inp){
+    inp.addEventListener("input",function(){competitors[+inp.dataset.compName].name=inp.value;renderCompResults()})});
+  $("comp-inputs").querySelectorAll("[data-comp-score]").forEach(function(inp){
+    inp.addEventListener("input",function(){
+      var p=inp.dataset.compScore.split(":");
+      var val=parseFloat(inp.value);if(isNaN(val))val=0;val=Math.max(0,Math.min(10,val));
+      competitors[+p[0]].scores[+p[1]]=val;renderCompResults()})});
+  $("comp-inputs").querySelectorAll("[data-comp-remove]").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      competitors.splice(+btn.dataset.compRemove,1);renderCompInputs();renderCompResults()})});
+  $("comp-add").style.display=competitors.length>=5?"none":"";
+}
+function renderCompResults(){
+  var ranked=competitors.map(function(c,i){
+    return{name:c.name||"Unnamed",you:c.you,total:c.scores.reduce(function(a,b){return a+b},0),scores:c.scores};
+  }).sort(function(a,b){return b.total-a.total});
+  $("comp-ranking").innerHTML=ranked.map(function(c,i){
+    return '<div class="rank-row'+(i===0?" first":"")+'"><span class="rank-pos">'+(i+1)+'</span>'+
+      '<span><span class="rank-name">'+esc(c.name)+(c.you?'<span class="you-tag">YOU</span>':"")+'</span>'+
+      '<span class="scorebar" style="display:block"><i style="width:'+(c.total/60*100)+'%"></i></span></span>'+
+      '<span class="rank-total">'+c.total.toFixed(c.total%1?1:0)+'<small> /60</small></span></div>';
+  }).join("");
+  var you=competitors[0], rivals=competitors.slice(1);
+  if(!rivals.length){$("comp-gaps").innerHTML='<p class="sub">Add at least one competitor to see the gap analysis.</p>';
+    $("comp-recs").innerHTML="";return}
+  var rows=DIMS.map(function(d,j){
+    var best=Math.max.apply(null,rivals.map(function(r){return r.scores[j]}));
+    var bestName=rivals.filter(function(r){return r.scores[j]===best})[0].name;
+    var gap=you.scores[j]-best;
+    return{d:d,you:you.scores[j],best:best,bestName:bestName,gap:gap};
+  });
+  $("comp-gaps").innerHTML='<table class="gap-table"><thead><tr><th>Dimension</th><th class="num">You</th><th class="num">Best rival</th><th class="num">Gap</th></tr></thead><tbody>'+
+    rows.map(function(r){
+      return '<tr><td>'+r.d+'</td><td class="num"><strong>'+r.you+'</strong></td>'+
+        '<td class="num">'+r.best+' <span style="color:var(--muted)">('+esc(r.bestName)+')</span></td>'+
+        '<td class="num '+(r.gap<0?"behind":r.gap>0?"ahead":"")+'">'+(r.gap>0?"+":"")+r.gap.toFixed(r.gap%1?1:0)+'</td></tr>';
+    }).join("")+'</tbody></table>';
+  var weakest=rows.slice().sort(function(a,b){return a.gap-b.gap})[0];
+  var strongest=rows.slice().sort(function(a,b){return b.gap-a.gap})[0];
+  var youRank=ranked.findIndex(function(c){return c.you})+1;
+  var recs=[];
+  recs.push("You rank <strong>#"+youRank+" of "+ranked.length+"</strong> with <strong>"+you.scores.reduce(function(a,b){return a+b},0)+"/60</strong>."+
+    (youRank===1?" Defend the lead: rivals copy fast, so keep shipping content and proof.":" The leader is "+esc(ranked[0].name)+" at "+ranked[0].total+"/60."));
+  if(weakest.gap<0)recs.push("<strong>Biggest gap: "+weakest.d+"</strong> ("+Math.abs(weakest.gap)+" points behind "+esc(weakest.bestName)+"). Make this the next quarter's focus — closing the largest gap usually beats polishing strengths.");
+  if(strongest.gap>0)recs.push("<strong>Your edge: "+strongest.d+"</strong> (+"+strongest.gap+" vs the best rival). Say it louder: put it in ad headlines, the homepage hero and sales decks.");
+  $("comp-recs").innerHTML=recs.map(function(r){
+    return '<li><span class="ric info"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0067e0" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg></span><span>'+r+'</span></li>'}).join("");
+}
+$("comp-add").addEventListener("click",function(){
+  if(competitors.length>=5)return;
+  competitors.push({name:"Competitor "+String.fromCharCode(64+competitors.length),you:false,scores:[5,5,5,5,5,5]});
+  renderCompInputs();renderCompResults();
+});
+
+/* ================================================================
+   TOOL 3 — SEO & KEYWORDS
+================================================================ */
+var SEO_LANG={
+  en:{best:"best",top:"top",vs:"vs",alternative:"alternative",alternatives:"alternatives",
+    price:"pricing",cost:"cost",buy:"buy",software:"software",tool:"tool",forSmall:"for small businesses",
+    forTeams:"for teams",guide:"guide",howTo:"how to choose",whatIs:"what is",examples:"examples",
+    checklist:"checklist",nearMe:"near me",inCity:"in Stockholm",reviews:"reviews",features:"features",
+    benefits:"benefits",free:"free",comparison:"comparison",explained:"explained",
+    titleSuffix:"— Guide, Pricing & Top Picks",year:"2026",
+    meta:function(kw){return "Compare the best "+kw+" options: key features, pricing and reviews — plus how to choose the right fit for your team in "+this.year+"."},
+    titles:function(kw,brand){return[
+      cap(kw)+": The Complete Guide ("+this.year+")"+(brand?" | "+brand:""),
+      "Best "+cap(kw)+" — Pricing & Reviews",
+      cap(kw)+": Features, Benefits & Buying Guide"]},
+    outline:function(kw){return[
+      ["h1",cap(kw)+": the complete guide"],
+      ["h2","What is "+kw+"?"],["h3","Definition in plain language"],["h3","Who needs it — and who doesn't"],
+      ["h2","Key benefits"],["h3","Time saved"],["h3","Cost impact"],["h3","Quality and consistency"],
+      ["h2","Must-have features"],["h3","Core functionality"],["h3","Integrations"],["h3","Reporting and analytics"],
+      ["h2","How to choose the right "+kw],["h3","Questions to ask vendors"],["h3","Pricing models compared"],["h3","Common mistakes to avoid"],
+      ["h2","Top options compared"],["h2","Frequently asked questions"],
+      ["faq","How much does "+kw+" cost?"],["faq","How long does implementation take?"],["faq","What results can we expect in the first 90 days?"]
+    ]},
+    intentWords:{commercial:["best","top","review","reviews","vs","alternative","comparison","pricing","price","cost"],
+      transactional:["buy","order","near me","discount","deal","signup","sign up"],
+      informational:["how","what","why","guide","examples","checklist","tutorial","explained"]},
+    intentNote:{commercial:"The searcher is comparing options. Win with comparison tables, honest pros/cons and pricing transparency.",
+      transactional:"The searcher is ready to act. Win with a clear offer, fast page and one obvious call to action.",
+      informational:"The searcher is learning. Win with a thorough guide, examples and a soft next step (checklist, newsletter, demo).",
+      navigational:"The searcher likely wants a specific brand or page. Make sure your brand pages rank for your own name first."}
+  },
+  sv:{best:"bästa",top:"topp",vs:"vs",alternative:"alternativ",alternatives:"alternativ",
+    price:"pris",cost:"kostnad",buy:"köpa",software:"programvara",tool:"verktyg",forSmall:"för småföretag",
+    forTeams:"för team",guide:"guide",howTo:"hur man väljer",whatIs:"vad är",examples:"exempel",
+    checklist:"checklista",nearMe:"nära mig",inCity:"i Stockholm",reviews:"recensioner",features:"funktioner",
+    benefits:"fördelar",free:"gratis",comparison:"jämförelse",explained:"förklarat",
+    titleSuffix:"— guide, priser & toppval",year:"2026",
+    meta:function(kw){return "Letar ni efter "+kw+"? Jämför de bästa alternativen, nyckelfunktioner och priser i denna praktiska guide — plus hur ni väljer rätt för ert team."},
+    titles:function(kw,brand){return[
+      cap(kw)+": den kompletta guiden ("+this.year+")"+(brand?" | "+brand:""),
+      "Bästa "+kw+" — toppval, priser & recensioner",
+      cap(kw)+" förklarat: funktioner, fördelar & hur ni väljer"]},
+    outline:function(kw){return[
+      ["h1",cap(kw)+": den kompletta guiden"],
+      ["h2","Vad är "+kw+"?"],["h3","Definition på vanlig svenska"],["h3","Vem behöver det — och vem gör det inte"],
+      ["h2","Viktigaste fördelarna"],["h3","Tid som sparas"],["h3","Kostnadspåverkan"],["h3","Kvalitet och konsekvens"],
+      ["h2","Funktioner ni måste ha"],["h3","Kärnfunktionalitet"],["h3","Integrationer"],["h3","Rapporter och analys"],
+      ["h2","Så väljer ni rätt "+kw],["h3","Frågor att ställa leverantörer"],["h3","Prismodeller jämförda"],["h3","Vanliga misstag att undvika"],
+      ["h2","Toppalternativen jämförda"],["h2","Vanliga frågor"],
+      ["faq","Vad kostar "+kw+"?"],["faq","Hur lång tid tar implementationen?"],["faq","Vilka resultat kan vi förvänta oss de första 90 dagarna?"]
+    ]},
+    intentWords:{commercial:["bästa","topp","recension","recensioner","vs","alternativ","jämförelse","pris","kostnad"],
+      transactional:["köpa","beställa","nära mig","rabatt","erbjudande"],
+      informational:["hur","vad","varför","guide","exempel","checklista","förklarat"]},
+    intentNote:{commercial:"Sökaren jämför alternativ. Vinn med jämförelsetabeller, ärliga för- och nackdelar och transparent prissättning.",
+      transactional:"Sökaren är redo att agera. Vinn med ett tydligt erbjudande, snabb sida och en uppenbar call to action.",
+      informational:"Sökaren lär sig. Vinn med en grundlig guide, exempel och ett mjukt nästa steg (checklista, nyhetsbrev, demo).",
+      navigational:"Sökaren vill troligen nå ett specifikt varumärke eller sida. Se till att era varumärkessidor rankar för ert eget namn först."}
+  },
+  ar:{best:"أفضل",top:"أفضل",vs:"مقابل",alternative:"بديل",alternatives:"بدائل",
+    price:"الأسعار",cost:"التكلفة",buy:"شراء",software:"برنامج",tool:"أداة",forSmall:"للشركات الصغيرة",
+    forTeams:"للفرق",guide:"دليل",howTo:"كيفية اختيار",whatIs:"ما هو",examples:"أمثلة",
+    checklist:"قائمة تحقق",nearMe:"بالقرب مني",inCity:"في الرياض",reviews:"تقييمات",features:"الميزات",
+    benefits:"الفوائد",free:"مجاني",comparison:"مقارنة",explained:"شرح",
+    titleSuffix:"— الدليل والأسعار وأفضل الخيارات",year:"2026",
+    meta:function(kw){return "هل تبحث عن "+kw+"؟ قارن أفضل الخيارات والميزات الأساسية والأسعار في هذا الدليل العملي — بالإضافة إلى كيفية اختيار الأنسب لفريقك."},
+    titles:function(kw,brand){return[
+      cap(kw)+": الدليل الشامل ("+this.year+")"+(brand?" | "+brand:""),
+      "أفضل "+kw+" — أفضل الخيارات والأسعار والتقييمات",
+      cap(kw)+" شرح كامل: الميزات والفوائد وكيفية الاختيار"]},
+    outline:function(kw){return[
+      ["h1",cap(kw)+": الدليل الشامل"],
+      ["h2","ما هو "+kw+"؟"],["h3","تعريف بلغة بسيطة"],["h3","من يحتاجه — ومن لا يحتاجه"],
+      ["h2","الفوائد الأساسية"],["h3","الوقت الموفَّر"],["h3","الأثر على التكلفة"],["h3","الجودة والاتساق"],
+      ["h2","الميزات الضرورية"],["h3","الوظائف الأساسية"],["h3","التكاملات"],["h3","التقارير والتحليلات"],
+      ["h2","كيفية اختيار "+kw+" المناسب"],["h3","أسئلة لطرحها على الموردين"],["h3","مقارنة نماذج التسعير"],["h3","أخطاء شائعة يجب تجنبها"],
+      ["h2","مقارنة أفضل الخيارات"],["h2","الأسئلة الشائعة"],
+      ["faq","كم تكلفة "+kw+"؟"],["faq","كم يستغرق التنفيذ؟"],["faq","ما النتائج المتوقعة في أول 90 يومًا؟"]
+    ]},
+    intentWords:{commercial:["أفضل","تقييم","تقييمات","مقابل","بديل","بدائل","مقارنة","الأسعار","التكلفة"],
+      transactional:["شراء","طلب","بالقرب","خصم","عرض"],
+      informational:["كيف","ما","لماذا","دليل","أمثلة","شرح"]},
+    intentNote:{commercial:"الباحث يقارن بين الخيارات. اكسب بجداول مقارنة وإيجابيات وسلبيات صادقة وشفافية في الأسعار.",
+      transactional:"الباحث مستعد للتصرف. اكسب بعرض واضح وصفحة سريعة ودعوة واحدة واضحة لاتخاذ إجراء.",
+      informational:"الباحث يتعلم. اكسب بدليل شامل وأمثلة وخطوة تالية خفيفة (قائمة تحقق، نشرة، عرض تجريبي).",
+      navigational:"الباحث يريد على الأرجح علامة أو صفحة محددة. تأكد أن صفحات علامتك تتصدر نتائج اسمك أولًا."}
+  }
+};
+function detectIntent(kw,L){
+  var lower=" "+kw.toLowerCase()+" ";
+  var order=["transactional","commercial","informational"];
+  for(var i=0;i<order.length;i++){
+    var words=L.intentWords[order[i]];
+    for(var j=0;j<words.length;j++){
+      if(lower.indexOf(words[j])>-1)return order[i];
+    }
+  }
+  return "commercial";
+}
+function charBadge(len,ideal,label){
+  var cls=len>ideal[1]?"over":len>=ideal[0]?"good":"";
+  return '<span class="charcount '+cls+'">'+label+": "+len+" / "+ideal[0]+"–"+ideal[1]+" chars</span>";
+}
+function generateSEO(){
+  var kw=($("s-keyword").value.trim()||"your keyword").toLowerCase();
+  var market=$("s-market").value, type=$("s-type").value, brand=$("s-brand").value.trim();
+  var langKey=market==="se"?"sv":market==="mena"?"ar":"en";
+  var L=SEO_LANG[langKey];
+  var dir=langKey==="ar"?"rtl":null;
+  var intent=detectIntent(kw,L);
+  var city=market==="se"||market==="se-en"?"Stockholm":market==="uk"?"London":market==="us"?"New York":market==="mena"?"الرياض":"Stockholm";
+
+  var clusters=[
+    {name:"Core / head terms",intent:"commercial",kws:[kw,L.best+" "+kw,kw+" "+L.software,kw+" "+L.tool]},
+    {name:"Commercial investigation",intent:"commercial",kws:[kw+" "+L.price,kw+" "+L.cost,kw+" "+L.reviews,kw+" "+L.features,L.top+" "+kw+" "+L.year]},
+    {name:"Comparison",intent:"comparison",kws:[kw+" "+L.vs+" "+L.alternatives,kw+" "+L.alternatives,L.best+" "+kw+" "+L.alternative,kw+" "+L.comparison]},
+    {name:"Informational / guide",intent:"informational",kws:[L.whatIs+" "+kw,L.howTo+" "+kw,kw+" "+L.guide,kw+" "+L.examples,kw+" "+L.checklist,kw+" "+L.benefits]},
+    {name:"Long-tail / audience",intent:"commercial",kws:[kw+" "+L.forSmall,kw+" "+L.forTeams,L.best+" "+kw+" "+L.forSmall,L.free+" "+kw]},
+    {name:"Local",intent:"local",kws:[kw+" "+L.nearMe,kw+" "+(langKey==="ar"?"في "+city:langKey==="sv"?"i "+city:"in "+city),L.best+" "+kw+" "+(langKey==="ar"?"في "+city:langKey==="sv"?"i "+city:"in "+city)]}
+  ];
+  var clustersHtml=clusters.map(function(c){
+    return '<div class="cluster"><h4>'+esc(c.name)+'<span class="intent-tag intent-'+c.intent+'">'+c.intent+'</span></h4>'+
+      '<div class="kw-list">'+c.kws.map(function(k){
+        return '<button class="kw" data-kw="'+esc(k)+'"'+(dir?' dir="rtl"':"")+'>'+esc(k)+'</button>'}).join("")+'</div></div>';
+  }).join("");
+
+  var titles=L.titles(kw,brand), meta=L.meta(kw);
+  var slug=kw.replace(/[^\p{L}\p{N}]+/gu,"-").replace(/^-+|-+$/g,"");
+  var serpHtml=titles.map(function(title,i){
+    var m=i===0?meta:meta;
+    return '<div class="serp"><div class="s-url">www.yoursite.com › '+esc(slug)+'</div>'+
+      '<div class="s-title"'+(dir?' dir="rtl" style="text-align:right"':"")+'>'+esc(title)+'</div>'+
+      '<div class="s-desc"'+(dir?' dir="rtl" style="text-align:right"':"")+'>'+esc(m)+'</div>'+
+      '<div class="s-copy-src" style="display:none">'+esc(title)+"\n"+esc(m)+'</div>'+
+      '<div class="s-meta">'+charBadge(title.length,[30,60],"Title")+charBadge(m.length,[120,160],"Meta")+
+      '<button class="copy-btn" data-copy style="margin-left:auto">'+copyIcon+' Copy title + meta</button></div></div>';
+  }).join("");
+
+  var outline=L.outline(kw);
+  if(type==="landing"){
+    outline=[["h1",cap(kw)+" that delivers results"],
+      ["h2","The problem"],["h3","What it costs you today"],
+      ["h2","How it works"],["h3","Step 1 — Connect"],["h3","Step 2 — Automate"],["h3","Step 3 — Measure"],
+      ["h2","Features"],["h2","Pricing"],["h2","Customer results"],["h2","Frequently asked questions"],
+      ["faq","How fast can we get started?"],["faq","What does onboarding include?"],["faq","Can we cancel anytime?"]];
+  }else if(type==="comparison"){
+    outline=[["h1",cap(kw)+": honest comparison ("+L.year+")"],
+      ["h2","How we compared"],["h3","Criteria and weighting"],
+      ["h2","Option-by-option breakdown"],["h3","Strengths"],["h3","Weaknesses"],["h3","Pricing"],
+      ["h2","Side-by-side table"],["h2","Which one fits your team?"],["h2","Frequently asked questions"],
+      ["faq","Which option is best for small teams?"],["faq","What hidden costs should we watch for?"]];
+  }
+  var outlineHtml='<div class="outline"'+(dir?' dir="rtl"':"")+'>'+outline.map(function(o){
+    var lvl=o[0]==="faq"?"FAQ":o[0].toUpperCase();
+    return '<div class="'+o[0]+'"><span class="lvl">'+lvl+'</span>'+esc(o[1])+'</div>';
+  }).join("")+'</div>';
+  var outlineText=outline.map(function(o){return (o[0]==="faq"?"FAQ":o[0].toUpperCase())+": "+o[1]}).join("\n");
+
+  $("s-outputs").innerHTML=
+    '<div class="out-card"><div class="out-head"><h3>Search intent</h3><span class="tag">'+esc(kw)+'</span></div>'+
+      '<p style="margin:0 0 8px"><span class="intent-tag intent-'+intent+'">'+intent+'</span></p>'+
+      '<p style="margin:0;line-height:1.65;color:#3c4f70">'+esc(L.intentNote[intent])+'</p></div>'+
+    '<div class="out-card"><div class="out-head"><h3>Keyword clusters</h3><span class="tag">Click to copy</span></div>'+clustersHtml+'</div>'+
+    '<div class="out-card"><div class="out-head"><h3>Title &amp; meta suggestions</h3><span class="tag">Google preview</span></div>'+serpHtml+
+      '<p class="hint">Aim for titles of 30–60 characters and meta descriptions of 120–160 so Google shows them in full.</p></div>'+
+    '<div class="out-card"><div class="out-head"><h3>Content outline</h3><span style="display:flex;gap:10px;align-items:center"><span class="tag">'+esc(type)+'</span>'+
+      '<button class="copy-btn" id="s-copy-outline">'+copyIcon+' Copy outline</button></span></div>'+outlineHtml+'</div>';
+
+  bindCopy($("s-outputs"));
+  $("s-outputs").querySelectorAll("[data-kw]").forEach(function(chip){
+    chip.addEventListener("click",function(){
+      copyText(chip.dataset.kw,null);
+      chip.classList.add("copied");setTimeout(function(){chip.classList.remove("copied")},1400);
+    });
+  });
+  $("s-copy-outline").addEventListener("click",function(){copyText(outlineText,this)});
+}
+$("s-generate").addEventListener("click",generateSEO);
+["s-keyword","s-brand"].forEach(function(id){$(id).addEventListener("input",generateSEO)});
+$("s-market").addEventListener("change",generateSEO);
+$("s-type").addEventListener("change",generateSEO);
+
+/* ================= init ================= */
+generateContent();
+analyze();
+renderCompInputs();
+renderCompResults();
+generateSEO();
+</script>
+</body>
+</html>
