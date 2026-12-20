@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
-<meta name="description" content="AI Marketing Toolkit by Odai Bittar — three working B2B marketing tools: content generator, campaign & competitor analyzer, and SEO keyword planner. English, Swedish and Arabic output." />
+<meta name="description" content="AI Marketing Toolkit by Odai Bittar — four working B2B marketing tools: content generator, campaign & competitor analyzer, SEO keyword planner, and funnel & budget planner. English, Swedish and Arabic output." />
 <link rel="icon" href="data:," />
 <title>AI Marketing Toolkit — Built by Odai Bittar</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -53,7 +53,7 @@
   .btn-light{background:var(--sky);color:var(--navy)}
   .btn-light:hover{background:#d8e8fc}
   .btn-sm{padding:9px 16px;min-height:40px;font-size:.88rem;border-radius:10px}
-  .hero-tools{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:36px}
+  .hero-tools{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:36px}
   .hero-tool{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:var(--radius);
     padding:18px;text-align:left;color:#fff;width:100%;transition:background .15s,border-color .15s}
   .hero-tool:hover{background:rgba(255,255,255,.13);border-color:rgba(255,255,255,.35)}
@@ -213,18 +213,74 @@
     box-shadow:0 14px 34px rgba(10,30,70,.35);transition:transform .3s ease;z-index:50;font-size:.92rem;pointer-events:none}
   .toast.show{transform:translate(-50%,0)}
 
+  /* ---------- v2 additions ---------- */
+  .preset-row{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}
+  .preset{border:1.5px solid var(--line);background:var(--sky2);color:var(--navy);border-radius:999px;
+    padding:8px 14px;font-size:.84rem;font-weight:800;min-height:38px;transition:all .15s}
+  .preset:hover{border-color:var(--blue);color:var(--blue);background:#fff}
+  .preset[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+  .quality{display:grid;grid-template-columns:110px 1fr;gap:18px;align-items:center}
+  .quality .q-score{font-family:"Sora",sans-serif;font-size:2.6rem;font-weight:800;color:var(--navy);line-height:1;text-align:center}
+  .quality .q-score small{display:block;font-size:.72rem;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin-top:6px}
+  .checks{list-style:none;margin:0;padding:0;display:grid;gap:7px;font-size:.9rem;line-height:1.45}
+  .checks li{display:flex;gap:9px;align-items:flex-start}
+  .checks .ck{flex:none;width:20px;height:20px;border-radius:6px;display:grid;place-items:center;font-size:.72rem;font-weight:800;margin-top:1px}
+  .ck.yes{background:#e2f6ec;color:#067a4e}.ck.no{background:#fdf0dc;color:#9a5b06}
+  .hook-list{list-style:none;margin:0;padding:0;display:grid;gap:9px;counter-reset:hook}
+  .hook-list li{display:flex;gap:12px;align-items:flex-start;background:var(--sky2);border:1px solid #e3edfb;
+    border-radius:12px;padding:13px 15px;line-height:1.55;font-size:.94rem}
+  .hook-list li::before{counter-increment:hook;content:counter(hook);flex:none;width:24px;height:24px;border-radius:7px;
+    background:var(--blue);color:#fff;font-weight:800;font-size:.8rem;display:grid;place-items:center}
+  .hook-list[dir="rtl"] li{text-align:right}
+  .funnel{display:grid;gap:10px}
+  .f-row{display:grid;grid-template-columns:128px 1fr 104px;gap:12px;align-items:center}
+  .f-label{font-weight:800;font-size:.86rem;color:var(--navy)}
+  .f-label small{display:block;color:var(--muted);font-weight:700;font-size:.74rem;margin-top:2px}
+  .f-track{height:30px;background:var(--sky);border-radius:9px;overflow:hidden}
+  .f-bar{height:100%;border-radius:9px;background:linear-gradient(90deg,var(--navy),var(--blue));
+    transition:width .5s ease;min-width:4px}
+  .f-val{font-family:"Sora",sans-serif;font-weight:800;color:var(--navy);text-align:right;font-variant-numeric:tabular-nums}
+  .f-val small{display:block;color:var(--muted);font-size:.72rem;font-weight:700}
+  input[type="range"]{width:100%;accent-color:var(--blue);min-height:36px;margin:2px 0 0}
+  .slider-row{margin-top:14px}
+  .slider-row .s-head{display:flex;justify-content:space-between;gap:10px;font-weight:800;font-size:.88rem;color:var(--navy)}
+  .slider-row .s-head output{color:var(--blue);font-variant-numeric:tabular-nums}
+  .mini-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .mini{background:var(--sky2);border:1px solid #e3edfb;border-radius:12px;padding:14px}
+  .mini .m-label{font-size:.72rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+  .mini .m-value{font-family:"Sora",sans-serif;font-size:1.25rem;font-weight:800;color:var(--navy);margin:5px 0 2px}
+  .mini .m-note{font-size:.8rem;color:var(--muted);line-height:1.45}
+  .scenario{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .scenario .sc{border:1.5px solid var(--line);border-radius:14px;padding:16px;background:#fbfdff}
+  .scenario .sc.base{border-color:var(--blue);background:var(--sky2)}
+  .scenario h4{margin:0 0 10px;font-family:"Sora",sans-serif;color:var(--navy);font-size:.95rem}
+  .scenario dl{margin:0;display:grid;gap:7px;font-size:.87rem}
+  .scenario dl div{display:flex;justify-content:space-between;gap:10px}
+  .scenario dt{color:var(--muted);font-weight:700}.scenario dd{margin:0;font-weight:800;color:var(--navy);font-variant-numeric:tabular-nums}
+  .prio{font-size:.7rem;font-weight:800;padding:3px 9px;border-radius:999px;background:var(--navy);color:#fff}
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.8rem;line-height:1.6}
+  .kbd-hint{font-size:.78rem;color:#8fb8f5;font-weight:700}
+  .comp-results{grid-template-columns:1fr 1fr}
   @media (max-width:900px){
     .grid{grid-template-columns:1fr}
     .sticky{position:static}
-    .hero-tools{grid-template-columns:1fr}
+    .hero-tools{grid-template-columns:1fr 1fr}
+    .scenario{grid-template-columns:1fr}
+    .mini-metrics{grid-template-columns:1fr 1fr}
     .metrics{grid-template-columns:repeat(2,1fr)}
     .about{grid-template-columns:1fr;padding:26px 22px}
   }
   @media (max-width:560px){
     .wrap{padding:0 14px}
     .hero-in{padding-top:38px;padding-bottom:30px}
-    .tabs{overflow:visible}
-    .tab{flex:1 1 0;min-width:0;padding:10px 6px;font-size:.8rem;line-height:1.25;text-align:center}
+    .tabs{overflow:visible;display:grid;grid-template-columns:1fr 1fr}
+    .tab{min-width:0;padding:10px 6px;font-size:.8rem;line-height:1.25;text-align:center}
+    .hero-tools{grid-template-columns:1fr}
+    .f-row{grid-template-columns:92px 1fr 78px;gap:8px}
+    .f-label{font-size:.78rem}.f-val{font-size:.86rem}
+    .quality{grid-template-columns:1fr}
+    .quality .q-score{text-align:left}
+    .mini-metrics{grid-template-columns:1fr}
     .tab .num{width:20px;height:20px;font-size:.72rem}
     .metrics{grid-template-columns:1fr 1fr;gap:10px}
     .metric{padding:14px}.metric .m-value{font-size:1.3rem}
@@ -241,10 +297,10 @@
 <!-- ================= HERO ================= -->
 <header class="hero">
   <div class="wrap hero-in">
-    <span class="badge"><span class="dot"></span> Portfolio project · Stockholm, Sweden</span>
+    <span class="badge"><span class="dot"></span> Portfolio project · Stockholm, Sweden · v2</span>
     <h1>AI Marketing <span class="accent">Toolkit</span></h1>
     <p class="byline">Built by Odai Bittar — Marketing Manager + AI Product</p>
-    <p class="lead">Three working B2B marketing tools in one place: generate campaign content in English, Swedish or Arabic, analyze campaign performance and competitors, and plan SEO keywords with ready-to-use titles and outlines.</p>
+    <p class="lead">Four working B2B marketing tools in one place: generate campaign content in English, Swedish or Arabic, analyze campaign performance and competitors, plan SEO keywords, and forecast your full funnel — from budget to closed deals. <span class="kbd-hint">Press 1–4 to switch tools.</span></p>
     <div class="hero-cta">
       <button class="btn btn-primary" data-goto="content">Try the tools
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 4v16m0 0 6-6m-6 6-6-6"/></svg>
@@ -273,6 +329,12 @@
         <p>Keyword clusters by search intent, title &amp; meta suggestions and a full content outline.</p>
         <span class="go">Open tool →</span>
       </button>
+      <button class="hero-tool" data-goto="planner">
+        <span class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18l-7 8v6l-4 2v-8Z"/></svg></span>
+        <h3>4 · Funnel &amp; Budget Planner</h3>
+        <p>Forecast clicks, leads, meetings and deals from a budget — with break-even and scenarios.</p>
+        <span class="go">Open tool →</span>
+      </button>
     </div>
   </div>
 </header>
@@ -284,6 +346,7 @@
       <button class="tab" role="tab" id="tab-content" aria-selected="true" aria-controls="panel-content" data-tab="content"><span class="num">1</span>Content Generator</button>
       <button class="tab" role="tab" id="tab-analyzer" aria-selected="false" aria-controls="panel-analyzer" data-tab="analyzer"><span class="num">2</span>Campaign Analyzer</button>
       <button class="tab" role="tab" id="tab-seo" aria-selected="false" aria-controls="panel-seo" data-tab="seo"><span class="num">3</span>SEO &amp; Keywords</button>
+      <button class="tab" role="tab" id="tab-planner" aria-selected="false" aria-controls="panel-planner" data-tab="planner"><span class="num">4</span>Funnel Planner</button>
     </div>
   </div>
 </nav>
@@ -294,12 +357,18 @@
 <section class="panel active" id="panel-content" role="tabpanel" aria-labelledby="tab-content">
   <div class="panel-head">
     <h2>B2B Content Generator</h2>
-    <p>Describe your offer once and get four ready-to-edit assets: a LinkedIn post, ad copy, a cold/warm email, and a product description. Generation is rule-based with structured templates — it runs entirely in your browser, and every result is a starting draft you should adapt to your brand.</p>
+    <p>Describe your offer once and get four ready-to-edit assets — LinkedIn post, ad copy, email, and product description — plus a copy-quality score and six alternative hooks. Generation is rule-based with structured templates, runs entirely in your browser, and every result is a starting draft you should adapt to your brand. Load a preset to see it work instantly.</p>
   </div>
   <div class="grid">
     <div class="card sticky">
       <h3>Your brief</h3>
-      <p class="sub">The more specific the benefit, the stronger the copy.</p>
+      <p class="sub">The more specific the benefit, the stronger the copy. Start from a preset:</p>
+      <div class="preset-row" id="c-presets" role="group" aria-label="Example briefs">
+        <button type="button" class="preset" data-preset="saas" aria-pressed="true">B2B SaaS</button>
+        <button type="button" class="preset" data-preset="machinery" aria-pressed="false">Heavy machinery</button>
+        <button type="button" class="preset" data-preset="agency" aria-pressed="false">Agency</button>
+        <button type="button" class="preset" data-preset="fintech" aria-pressed="false">Fintech (AR)</button>
+      </div>
 
       <label for="c-product">Product or service</label>
       <input type="text" id="c-product" value="AI-powered inventory forecasting platform" placeholder="e.g. CRM for construction companies">
@@ -313,6 +382,9 @@
       <label for="c-pain">Pain point it solves <span class="hint">(optional)</span></label>
       <input type="text" id="c-pain" value="forecasting demand in spreadsheets that are outdated before the week ends" placeholder="e.g. chasing invoices manually every month">
 
+      <label for="c-proof">Proof point <span class="hint">(optional — a result, customer or number)</span></label>
+      <input type="text" id="c-proof" value="One distributor cut emergency orders by 31% in the first quarter" placeholder="e.g. Trusted by 120+ B2B teams in the Nordics">
+
       <label for="c-cta">Call to action</label>
       <input type="text" id="c-cta" value="Book a 20-minute demo" placeholder="e.g. Start your free trial">
 
@@ -323,13 +395,28 @@
         <button type="button" data-lang="ar" aria-pressed="false">العربية</button>
       </div>
 
-      <label for="c-tone">Tone</label>
-      <select id="c-tone">
-        <option value="professional">Professional — credible and clear</option>
-        <option value="bold">Bold — direct and confident</option>
-        <option value="friendly">Friendly — warm and human</option>
-        <option value="data">Data-driven — numbers first</option>
-      </select>
+      <div class="row2">
+        <div>
+          <label for="c-tone">Tone</label>
+          <select id="c-tone">
+            <option value="professional">Professional — credible and clear</option>
+            <option value="bold">Bold — direct and confident</option>
+            <option value="friendly">Friendly — warm and human</option>
+            <option value="data">Data-driven — numbers first</option>
+          </select>
+        </div>
+        <div>
+          <label for="c-angle">Hook angle</label>
+          <select id="c-angle">
+            <option value="auto">Auto — from tone</option>
+            <option value="pain">Pain point</option>
+            <option value="outcome">Outcome first</option>
+            <option value="story">Mini story</option>
+            <option value="contrarian">Contrarian</option>
+            <option value="checklist">Checklist</option>
+          </select>
+        </div>
+      </div>
 
       <div class="actions">
         <button class="btn btn-primary" id="c-generate">
@@ -337,6 +424,10 @@
           Generate content
         </button>
         <button class="btn btn-light" id="c-variant" title="Same brief, different angle">↻ New variation</button>
+      </div>
+      <div class="actions" style="margin-top:10px">
+        <button class="btn btn-light btn-sm" id="c-copy-all">Copy full kit</button>
+        <button class="btn btn-light btn-sm" id="c-download">Download kit (.md)</button>
       </div>
       <p class="hint" style="margin-top:12px">Tip: write the brief in the language you select for the best result. <span id="c-variant-label"></span></p>
     </div>
@@ -384,8 +475,10 @@
         <div><label for="a-spend">Ad spend</label><input type="number" id="a-spend" value="24500" min="0"></div>
         <div><label for="a-conversions">Conversions</label><input type="number" id="a-conversions" value="86" min="0"></div>
       </div>
-      <label for="a-revenue">Revenue from conversions</label>
-      <input type="number" id="a-revenue" value="118000" min="0">
+      <div class="row2">
+        <div><label for="a-revenue">Revenue from conversions</label><input type="number" id="a-revenue" value="118000" min="0"></div>
+        <div><label for="a-target-roas">Target ROAS (×)</label><input type="number" id="a-target-roas" value="3" min="0" step="0.5"></div>
+      </div>
       <div class="actions">
         <button class="btn btn-primary" id="a-analyze">Analyze campaign</button>
       </div>
@@ -399,7 +492,28 @@
       <div id="a-verdict"></div>
       <div class="metrics" id="a-metrics"></div>
       <div class="out-card">
-        <div class="out-head"><h3>Recommendations</h3><span class="tag">Next steps</span></div>
+        <div class="out-head"><h3>Your funnel</h3><span class="tag">Where people drop off</span></div>
+        <div class="funnel" id="a-funnel"></div>
+        <p class="hint" style="margin:12px 0 0">Bar lengths use a square-root scale so small stages stay visible; the numbers are exact.</p>
+      </div>
+      <div class="out-card">
+        <div class="out-head"><h3>Break-even &amp; bidding limits</h3><span class="tag">What you can afford</span></div>
+        <div class="mini-metrics" id="a-breakeven"></div>
+      </div>
+      <div class="out-card">
+        <div class="out-head"><h3>What-if simulator</h3><span class="tag">Drag to project</span></div>
+        <p class="sub" style="margin-bottom:2px">Same impressions and order value — what happens if you improve each lever?</p>
+        <div class="slider-row"><div class="s-head"><span>CTR improvement</span><output id="w-ctr-out">+0%</output></div>
+          <input type="range" id="w-ctr" min="-30" max="100" step="5" value="0" aria-label="CTR improvement percent"></div>
+        <div class="slider-row"><div class="s-head"><span>Conversion-rate improvement</span><output id="w-cvr-out">+0%</output></div>
+          <input type="range" id="w-cvr" min="-30" max="100" step="5" value="0" aria-label="Conversion rate improvement percent"></div>
+        <div class="slider-row"><div class="s-head"><span>CPC change</span><output id="w-cpc-out">+0%</output></div>
+          <input type="range" id="w-cpc" min="-50" max="50" step="5" value="0" aria-label="CPC change percent"></div>
+        <div class="mini-metrics" id="a-whatif" style="margin-top:16px"></div>
+      </div>
+      <div class="out-card">
+        <div class="out-head"><h3>Recommendations</h3><span style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="tag">Next steps</span>
+          <button class="copy-btn" id="a-download">Download report (.md)</button></span></div>
         <ul class="recs" id="a-recs"></ul>
       </div>
     </div>
@@ -416,7 +530,7 @@
       <button class="btn btn-light" id="comp-add">+ Add competitor</button>
     </div>
   </div>
-  <div class="grid" style="grid-template-columns:1fr 1fr">
+  <div class="grid comp-results">
     <div class="out-card" style="margin:0">
       <div class="out-head"><h3>Ranking</h3><span class="tag">Total / 60</span></div>
       <div id="comp-ranking"></div>
@@ -461,10 +575,77 @@
       <div class="actions">
         <button class="btn btn-primary" id="s-generate">Build keyword plan</button>
       </div>
-      <p class="hint" style="margin-top:12px">Click any keyword chip to copy it.</p>
+      <div class="actions" style="margin-top:10px">
+        <button class="btn btn-light btn-sm" id="s-download">Download content brief (.md)</button>
+      </div>
+      <p class="hint" style="margin-top:12px">Click any keyword chip to copy it. Each cluster carries a priority score (intent value + specificity) so you know where to start.</p>
     </div>
 
     <div id="s-outputs" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- ================= TOOL 4: PLANNER ================= -->
+<section class="panel" id="panel-planner" role="tabpanel" aria-labelledby="tab-planner">
+  <div class="panel-head">
+    <h2>Funnel &amp; Budget Planner</h2>
+    <p>Plan backwards from revenue. Enter a monthly budget and your funnel rates to forecast clicks, leads, meetings and closed deals — plus the cost of each stage, how many deals you need to break even, and conservative / base / optimistic scenarios. Load a channel preset, then replace the rates with your own numbers as soon as you have them.</p>
+  </div>
+  <div class="grid">
+    <div class="card sticky">
+      <h3>Plan inputs</h3>
+      <p class="sub">Channel presets use indicative B2B starting points, not promises.</p>
+      <div class="preset-row" id="p-presets" role="group" aria-label="Channel presets">
+        <button type="button" class="preset" data-p-preset="linkedin" aria-pressed="true">LinkedIn Ads</button>
+        <button type="button" class="preset" data-p-preset="search" aria-pressed="false">Google Search</button>
+        <button type="button" class="preset" data-p-preset="meta" aria-pressed="false">Meta Ads</button>
+      </div>
+      <div class="row2">
+        <div><label for="p-currency">Currency</label>
+          <select id="p-currency"><option value="€">EUR (€)</option><option value="kr" selected>SEK (kr)</option><option value="$">USD ($)</option><option value="£">GBP (£)</option></select></div>
+        <div><label for="p-budget">Monthly budget</label><input type="number" id="p-budget" value="30000" min="0"></div>
+      </div>
+      <div class="row2">
+        <div><label for="p-cpc">Expected CPC</label><input type="number" id="p-cpc" value="85" min="0" step="any"></div>
+        <div><label for="p-ctr">Expected CTR % <span class="hint">(for impressions)</span></label><input type="number" id="p-ctr" value="0.6" min="0" step="any"></div>
+      </div>
+      <div class="row2">
+        <div><label for="p-landing">Click → lead %</label><input type="number" id="p-landing" value="8" min="0" max="100" step="any"></div>
+        <div><label for="p-meeting">Lead → meeting %</label><input type="number" id="p-meeting" value="30" min="0" max="100" step="any"></div>
+      </div>
+      <div class="row2">
+        <div><label for="p-close">Meeting → deal %</label><input type="number" id="p-close" value="20" min="0" max="100" step="any"></div>
+        <div><label for="p-deal">Average deal value</label><input type="number" id="p-deal" value="120000" min="0"></div>
+      </div>
+      <div class="actions">
+        <button class="btn btn-primary" id="p-run">Run forecast</button>
+      </div>
+      <div class="actions" style="margin-top:10px">
+        <button class="btn btn-light btn-sm" id="p-download">Download plan (.md)</button>
+      </div>
+      <div class="note-box">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2.2" stroke-linecap="round" style="flex:none;margin-top:1px"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M12 11v5"/></svg>
+        <span>A forecast is only as honest as its rates. After your first month, replace every preset rate with your measured one and re-run the plan before scaling.</span>
+      </div>
+    </div>
+
+    <div>
+      <div id="p-verdict"></div>
+      <div class="metrics" id="p-metrics"></div>
+      <div class="out-card">
+        <div class="out-head"><h3>Forecast funnel</h3><span class="tag">Per month</span></div>
+        <div class="funnel" id="p-funnel"></div>
+      </div>
+      <div class="out-card">
+        <div class="out-head"><h3>Scenarios</h3><span class="tag">Rates −30% / base / +30%</span></div>
+        <div class="scenario" id="p-scenarios"></div>
+        <p class="hint" style="margin:12px 0 0">Conservative and optimistic scenarios move click→lead, lead→meeting and meeting→deal rates together. Budget and CPC stay fixed.</p>
+      </div>
+      <div class="out-card">
+        <div class="out-head"><h3>What this plan needs</h3><span class="tag">Targets</span></div>
+        <ul class="recs" id="p-recs"></ul>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -472,7 +653,7 @@
 <section class="about">
   <div>
     <h2>About the builder</h2>
-    <p>I'm Odai Bittar, a Marketing Manager based in Stockholm working at the intersection of B2B marketing and AI products. This toolkit is a portfolio project: the same thinking I apply to campaigns — clear briefs, measurable results, and content in the customer's language — packaged into tools anyone can use.</p>
+    <p>I'm Odai Bittar, a Marketing Manager based in Stockholm working at the intersection of B2B marketing and AI products. This toolkit is a portfolio project: the same thinking I apply to campaigns — clear briefs, measurable results, content in the customer's language, and budgets planned backwards from revenue — packaged into four tools anyone can use.</p>
     <div class="facts">
       <span class="fact">B2B Marketing</span>
       <span class="fact">AI Products</span>
@@ -490,7 +671,7 @@
 <footer>
   <div class="f-in">
     <span><strong style="color:var(--navy)">AI Marketing Toolkit</strong> — built by Odai Bittar, Stockholm.</span>
-    <span>Rule-based generation · runs 100% in your browser · no data is collected or sent anywhere.</span>
+    <span>Rule-based generation · runs 100% in your browser · exports download to your device · no data is collected or sent anywhere.</span>
   </div>
 </footer>
 </main>
@@ -536,6 +717,31 @@ function bindCopy(container){
   });
 }
 
+function downloadText(filename,text){
+  var blob=new Blob([text],{type:"text/markdown;charset=utf-8"});
+  var url=URL.createObjectURL(blob);
+  var a=document.createElement("a");a.href=url;a.download=filename;
+  document.body.appendChild(a);a.click();document.body.removeChild(a);
+  setTimeout(function(){URL.revokeObjectURL(url)},800);
+  toast("Downloaded "+filename);
+}
+function funnelHtml(stages){
+  var max=Math.max.apply(null,stages.map(function(s){return s.value}).concat([1]));
+  return stages.map(function(s,i){
+    var w=s.value>0?Math.max(3,Math.sqrt(s.value/max)*100):0;
+    var conv=i===0?"Top of funnel":(stages[i-1].value>0?(s.value/stages[i-1].value*100).toFixed(1)+"% of previous stage":"—");
+    return '<div class="f-row"><span class="f-label">'+esc(s.label)+'<small>'+esc(conv)+'</small></span>'+
+      '<span class="f-track"><span class="f-bar" style="display:block;width:'+w.toFixed(1)+'%"></span></span>'+
+      '<span class="f-val">'+s.display+(s.sub?'<small>'+esc(s.sub)+'</small>':"")+'</span></div>';
+  }).join("");
+}
+function fmtNum(n){
+  if(n>=1000)return Math.round(n).toLocaleString("en-US");
+  if(n>=100)return n.toFixed(0);
+  if(n>=10)return n.toFixed(1).replace(/\.0$/,"");
+  return n.toFixed(2).replace(/0+$/,"").replace(/\.$/,"");
+}
+
 /* ================= tabs ================= */
 function showTab(name,scroll){
   document.querySelectorAll(".tab").forEach(function(t){
@@ -548,6 +754,14 @@ document.querySelectorAll(".tab").forEach(function(t){
   t.addEventListener("click",function(){showTab(t.dataset.tab,false)})});
 document.querySelectorAll("[data-goto]").forEach(function(b){
   b.addEventListener("click",function(){showTab(b.dataset.goto,true)})});
+document.addEventListener("keydown",function(e){
+  if(e.metaKey||e.ctrlKey||e.altKey)return;
+  var tag=(e.target&&e.target.tagName)||"";
+  if(tag==="INPUT"||tag==="TEXTAREA"||tag==="SELECT")return;
+  var names=["content","analyzer","seo","planner"];
+  var idx=["1","2","3","4"].indexOf(e.key);
+  if(idx>-1)showTab(names[idx],true);
+});
 
 /* ================================================================
    TOOL 1 — CONTENT GENERATOR (rule-based templates, EN/SV/AR)
@@ -673,6 +887,91 @@ ar:{
 }
 };
 
+var CONTENT_PRESETS={
+  saas:{lang:"en",tone:"professional",angle:"auto",
+    product:"AI-powered inventory forecasting platform",
+    audience:"operations managers at mid-size distributors",
+    benefit:"cut stockouts by up to 40% while reducing excess inventory",
+    pain:"forecasting demand in spreadsheets that are outdated before the week ends",
+    proof:"One distributor cut emergency orders by 31% in the first quarter",
+    cta:"Book a 20-minute demo"},
+  machinery:{lang:"en",tone:"data",angle:"outcome",
+    product:"fuel-efficient 35-ton excavators with telematics included",
+    audience:"fleet managers at construction and quarrying companies",
+    benefit:"lower fuel cost per operating hour by up to 18% with full machine visibility",
+    pain:"running ageing machines with no data on fuel, idle time or maintenance needs",
+    proof:"A Swedish contractor reduced idle time by 22% across 14 machines in 90 days",
+    cta:"Request a machine demo on your site"},
+  agency:{lang:"sv",tone:"friendly",angle:"pain",
+    product:"B2B-marknadsföring som kopplar innehåll, SEO och annonser till pipeline",
+    audience:"marknadschefer på B2B-bolag med 20–200 anställda",
+    benefit:"få fler kvalificerade leads varje månad utan att anställa ett helt team",
+    pain:"att producera innehåll som aldrig kopplas till affärer eller intäkter",
+    proof:"En kund ökade antalet kvalificerade leads med 64 % på sex månader",
+    cta:"Boka en kostnadsfri genomgång"},
+  fintech:{lang:"ar",tone:"professional",angle:"story",
+    product:"خدمة تحويل أموال سريعة ومنخفضة الرسوم إلى المغرب",
+    audience:"المغتربين المغاربة في أوروبا الذين يرسلون الأموال إلى عائلاتهم",
+    benefit:"إرسال الأموال إلى العائلة خلال دقائق برسوم واضحة وسعر صرف أفضل",
+    pain:"الانتظار أيامًا ودفع رسوم خفية عند التحويل عبر الطرق التقليدية",
+    proof:"أكثر من 10,000 عميل يرسلون الأموال إلى عائلاتهم كل شهر",
+    cta:"جرّب أول تحويل اليوم"}
+};
+var ANGLE_HOOKS={
+en:{
+  pain:["{painCap}. If that sentence describes your week, this post is for you.","The hidden cost nobody budgets for: {pain}."],
+  outcome:["Imagine being able to {benefit}. That's not a roadmap promise — it's what {aud} are doing now.","{benefitCap}. Here's the shortest path we've found."],
+  story:["Last quarter, one of the {aud} we work with had a familiar problem: {pain}.","A customer told us: \"We were {painGerund}, and it was quietly killing our margins.\""],
+  contrarian:["Unpopular opinion: {pain} is not a people problem. It's a tooling problem.","Most advice for {aud} is wrong. The fix isn't working harder — it's removing {pain}."],
+  checklist:["A 3-point checklist for {aud}:\n1) Measure what {pain} costs you\n2) Automate the repetitive part\n3) Review the numbers weekly","Before you renew another contract, check these three things about {pain}:"]
+},
+sv:{
+  pain:["{painCap}. Om den meningen beskriver er vecka är det här inlägget för er.","Den dolda kostnaden ingen budgeterar för: {pain}."],
+  outcome:["Tänk er att kunna {benefit}. Det är inget framtidslöfte — det är vad {aud} gör redan nu.","{benefitCap}. Här är den kortaste vägen vi har hittat."],
+  story:["Förra kvartalet hade en av de {aud} vi arbetar med ett bekant problem: {pain}.","En kund sa till oss: \"Vi höll på med {pain}, och det åt tyst upp våra marginaler.\""],
+  contrarian:["En impopulär åsikt: {pain} är inte ett personalproblem. Det är ett verktygsproblem.","De flesta råd till {aud} är fel. Lösningen är inte att arbeta hårdare — det är att ta bort {pain}."],
+  checklist:["En checklista i 3 punkter för {aud}:\n1) Mät vad {pain} kostar er\n2) Automatisera det repetitiva\n3) Granska siffrorna varje vecka","Innan ni förnyar ännu ett avtal, kontrollera dessa tre saker om {pain}:"]
+},
+ar:{
+  pain:["{painCap}. إذا كانت هذه الجملة تصف أسبوعكم، فهذا المنشور لكم.","التكلفة الخفية التي لا يضعها أحد في الميزانية: {pain}."],
+  outcome:["تخيلوا أن تتمكنوا من {benefit}. هذا ليس وعدًا مستقبليًا — هذا ما يفعله {aud} الآن.","{benefitCap}. إليكم أقصر طريق وجدناه."],
+  story:["في الربع الماضي، واجه أحد {aud} الذين نعمل معهم مشكلة مألوفة: {pain}.","قال لنا أحد العملاء: \"كنا نعاني من {pain}، وكان ذلك يلتهم هوامشنا بهدوء.\""],
+  contrarian:["رأي غير شائع: {pain} ليست مشكلة أشخاص. إنها مشكلة أدوات.","معظم النصائح الموجهة إلى {aud} خاطئة. الحل ليس العمل بجهد أكبر — بل إزالة {pain}."],
+  checklist:["قائمة تحقق من 3 نقاط لـ{aud}:\n1) قيسوا ما يكلّفكم {pain}\n2) أتمتوا الجزء المتكرر\n3) راجعوا الأرقام أسبوعيًا","قبل تجديد أي عقد آخر، تحققوا من هذه الأمور الثلاثة حول {pain}:"]
+}};
+var HOOK_BANK={
+en:["{painCap} — and what to do about it this week.","We helped {aud} {benefit}. Here's the playbook.","3 signs {pain} is costing you more than you think.","What {aud} get wrong about {painShort}.","Stop {painGerund}. Start measuring.","The 20-minute fix for {painShort}."],
+sv:["{painCap} — och vad ni kan göra åt det den här veckan.","Vi hjälpte {aud} att {benefit}. Här är spelboken.","3 tecken på att {pain} kostar er mer än ni tror.","Vad {aud} missförstår om {painShort}.","Sluta med {pain}. Börja mäta.","20-minutersfixen för {painShort}."],
+ar:["{painCap} — وما يمكن فعله حيال ذلك هذا الأسبوع.","ساعدنا {aud} على {benefit}. إليكم خطة العمل.","3 علامات على أن {pain} يكلّفكم أكثر مما تظنون.","ما يخطئ فيه {aud} بشأن {painShort}.","توقفوا عن {pain}. ابدأوا القياس.","الحل في 20 دقيقة لمشكلة {painShort}."]};
+var QUALITY_LABELS={
+en:{title:"Copy quality check",tag:"Before you publish",score:"quality score",
+  number:"Contains a concrete number",proof:"Includes a proof point",cta:"Clear call to action",
+  question:"Ends with an engagement question",length:"LinkedIn length in the readable zone",
+  hook:"Hook is short enough to stop the scroll",
+  fixNumber:"Add a number to the benefit or proof — specificity builds trust.",
+  fixProof:"Add a proof point: a result, a customer, a count.",
+  fixLength:"Aim for roughly 600–1,600 characters for a LinkedIn post.",
+  fixHook:"Shorten the first line — under ~140 characters reads best in feed.",
+  hooksTitle:"Alternative hooks",hooksTag:"Swap the first line"},
+sv:{title:"Kvalitetskontroll av texten",tag:"Innan ni publicerar",score:"kvalitetspoäng",
+  number:"Innehåller en konkret siffra",proof:"Innehåller ett bevis",cta:"Tydlig call to action",
+  question:"Avslutas med en engagerande fråga",length:"LinkedIn-längd i den läsbara zonen",
+  hook:"Kroken är kort nog att stoppa scrollandet",
+  fixNumber:"Lägg till en siffra i fördelen eller beviset — konkretion bygger förtroende.",
+  fixProof:"Lägg till ett bevis: ett resultat, en kund, ett antal.",
+  fixLength:"Sikta på ungefär 600–1 600 tecken för ett LinkedIn-inlägg.",
+  fixHook:"Korta första raden — under ~140 tecken läses bäst i flödet.",
+  hooksTitle:"Alternativa krokar",hooksTag:"Byt första raden"},
+ar:{title:"فحص جودة النص",tag:"قبل النشر",score:"نقاط الجودة",
+  number:"يحتوي على رقم محدد",proof:"يتضمن نقطة إثبات",cta:"دعوة واضحة لاتخاذ إجراء",
+  question:"ينتهي بسؤال يحفّز التفاعل",length:"طول مناسب لمنشور لينكدإن",
+  hook:"البداية قصيرة بما يكفي لإيقاف التمرير",
+  fixNumber:"أضيفوا رقمًا إلى الفائدة أو الإثبات — التحديد يبني الثقة.",
+  fixProof:"أضيفوا نقطة إثبات: نتيجة أو عميل أو عدد.",
+  fixLength:"استهدفوا نحو 600–1600 حرف لمنشور لينكدإن.",
+  fixHook:"اختصروا السطر الأول — أقل من 140 حرفًا تقريبًا يُقرأ أفضل في الخلاصة.",
+  hooksTitle:"بدايات بديلة",hooksTag:"استبدلوا السطر الأول"}};
+var lastContentKit="";
 function shortPhrase(s,n){
   var stop=["at","for","with","in","on","of","the","a","an","to","and","while","that","hos","för","med","i","på","av","och","som","لدى","في","مع","من","إلى","و"];
   var words=String(s).trim().split(/\s+/).slice(0,n);
@@ -683,11 +982,12 @@ function fill(tpl,vars){
   return tpl.replace(/\{(\w+)\}/g,function(m,k){return vars[k]!=null?vars[k]:m});
 }
 function generateContent(){
-  var lang=contentLang, t=T[lang], tone=$("c-tone").value;
+  var lang=contentLang, t=T[lang], tone=$("c-tone").value, angle=$("c-angle").value;
   var prod=$("c-product").value.trim()||"our platform";
   var aud=$("c-audience").value.trim()||"B2B teams";
   var benefit=$("c-benefit").value.trim()||"work faster with less manual effort";
   var pain=$("c-pain").value.trim()||"manual, repetitive work";
+  var proof=$("c-proof").value.trim();
   var cta=$("c-cta").value.trim()||"Book a demo";
   var v=variant%3;
   var vars={
@@ -696,32 +996,100 @@ function generateContent(){
     benefit:benefit, benefitCap:cap(benefit),
     benefitShort:shortPhrase(benefit,5),
     pain:pain, painCap:cap(pain), painShort:shortPhrase(pain,4),
-    painGerund:pain, cta:cta, ctaLower:cta.charAt(0).toLowerCase()+cta.slice(1)
+    painGerund:pain, cta:cta, ctaLower:cta.charAt(0).toLowerCase()+cta.slice(1),
+    proof:proof
   };
-  var hooks=t.hooks[tone]||t.hooks.professional;
-  var linkedin=fill(hooks[v],vars)+"\n\n"+fill(t.linkedinBody[v],vars)+"\n\n"+
+  var hookText;
+  if(angle!=="auto"&&ANGLE_HOOKS[lang][angle]){
+    var ah=ANGLE_HOOKS[lang][angle];
+    hookText=fill(ah[variant%ah.length],vars);
+  }else{
+    var hooks=t.hooks[tone]||t.hooks.professional;
+    hookText=fill(hooks[v],vars);
+  }
+  var proofPrefix={en:"Proof: ",sv:"Bevis: ",ar:"دليل عملي: "}[lang];
+  var proofBlock=proof?"\n\n"+proofPrefix+cap(proof).replace(/\.$/,"")+".":"";
+  var linkedin=hookText+"\n\n"+fill(t.linkedinBody[v],vars)+proofBlock+"\n\n"+
     fill(t.linkedinCta[v],vars)+"\n\n"+t.question[v]+"\n\n"+t.hashtags;
   var ad=t.labels.headline+": "+fill(t.adHeadlines[v],vars)+"\n\n"+
     t.labels.primary+": "+fill(t.adPrimary[v],vars)+"\n\n"+
     t.labels.description+": "+fill(t.adDesc[v],vars);
-  var email=t.labels.subject+": "+fill(t.emailSubjects[v],vars)+"\n\n"+fill(t.emailBody[v],vars);
-  var desc=fill(t.productDesc[v],vars);
+  var email=t.labels.subject+": "+fill(t.emailSubjects[v],vars)+"\n\n"+fill(t.emailBody[v],vars)+
+    (proof?"\n\nP.S. "+cap(proof).replace(/\.$/,"")+".":"");
+  var desc=fill(t.productDesc[v],vars)+(proof?" "+cap(proof).replace(/\.$/,"")+".":"");
   var dir=lang==="ar"?"rtl":null;
-  var langTag={en:"EN",sv:"SV",ar:"AR"}[lang]+" · "+tone;
+  var langTag={en:"EN",sv:"SV",ar:"AR"}[lang]+" · "+tone+(angle!=="auto"?" · "+angle:"");
   function cc(s){return '<span class="charcount">'+s.length+" "+t.labels.chars+"</span>"}
-  $("c-outputs").innerHTML=
+
+  /* quality check on the LinkedIn draft */
+  var q=QUALITY_LABELS[lang];
+  var firstLine=linkedin.split("\n")[0];
+  var checks=[
+    {ok:/\d/.test(benefit+" "+proof),label:q.number,fix:q.fixNumber,pts:25},
+    {ok:!!proof,label:q.proof,fix:q.fixProof,pts:20},
+    {ok:linkedin.indexOf(cta)>-1,label:q.cta,fix:"",pts:15},
+    {ok:/[?؟]/.test(linkedin),label:q.question,fix:"",pts:15},
+    {ok:linkedin.length>=600&&linkedin.length<=1600,label:q.length+" ("+linkedin.length+")",fix:q.fixLength,pts:15},
+    {ok:firstLine.length<=140,label:q.hook+" ("+firstLine.length+")",fix:q.fixHook,pts:10}
+  ];
+  var qScore=checks.reduce(function(a,c){return a+(c.ok?c.pts:0)},0);
+  var qualityHtml='<div class="out-card"><div class="out-head"><h3>'+esc(q.title)+'</h3><span class="tag">'+esc(q.tag)+'</span></div>'+
+    '<div class="quality"><div class="q-score">'+qScore+'<small>'+esc(q.score)+' / 100</small></div>'+
+    '<ul class="checks">'+checks.map(function(c){
+      return '<li><span class="ck '+(c.ok?"yes":"no")+'">'+(c.ok?"✓":"!")+'</span><span>'+esc(c.label)+
+        (!c.ok&&c.fix?' — <span style="color:var(--muted)">'+esc(c.fix)+'</span>':"")+'</span></li>';
+    }).join("")+'</ul></div></div>';
+
+  var bank=HOOK_BANK[lang].map(function(h){return fill(h,vars)});
+  var hooksHtml='<div class="out-card"><div class="out-head"><h3>'+esc(q.hooksTitle)+'</h3>'+
+    '<span style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="tag">'+esc(q.hooksTag)+'</span>'+
+    '<button class="copy-btn" data-copy>'+copyIcon+' Copy</button></span></div>'+
+    '<div class="out-body" style="display:none">'+esc(bank.join("\n"))+'</div>'+
+    '<ol class="hook-list"'+(dir?' dir="rtl"':"")+'>'+bank.map(function(h){return "<li>"+esc(h)+"</li>"}).join("")+'</ol></div>';
+
+  $("c-outputs").innerHTML=qualityHtml+
     outCard(t.labels.linkedin,langTag,linkedin,dir,cc(linkedin))+
+    hooksHtml+
     outCard(t.labels.ad,langTag,ad,dir,cc(ad))+
     outCard(t.labels.email,langTag,email,dir,cc(email))+
     outCard(t.labels.desc,langTag,desc,dir,cc(desc));
   bindCopy($("c-outputs"));
   $("c-variant-label").textContent="Showing variation "+(v+1)+" of 3.";
+  lastContentKit="# Content kit — "+prod+"\n\n"+
+    "- Audience: "+aud+"\n- Benefit: "+benefit+"\n- Pain point: "+pain+
+    (proof?"\n- Proof: "+proof:"")+"\n- CTA: "+cta+"\n- Language: "+langTag+
+    "\n- Quality score: "+qScore+"/100\n\n## "+t.labels.linkedin+"\n\n"+linkedin+
+    "\n\n## "+q.hooksTitle+"\n\n"+bank.map(function(h,i){return (i+1)+". "+h}).join("\n")+
+    "\n\n## "+t.labels.ad+"\n\n"+ad+"\n\n## "+t.labels.email+"\n\n"+email+
+    "\n\n## "+t.labels.desc+"\n\n"+desc+"\n";
 }
 $("c-generate").addEventListener("click",generateContent);
 $("c-variant").addEventListener("click",function(){variant++;generateContent()});
-["c-product","c-audience","c-benefit","c-pain","c-cta"].forEach(function(id){
-  $(id).addEventListener("input",generateContent)});
+["c-product","c-audience","c-benefit","c-pain","c-proof","c-cta"].forEach(function(id){
+  $(id).addEventListener("input",function(){
+    $("c-presets").querySelectorAll(".preset").forEach(function(x){x.setAttribute("aria-pressed","false")});
+    generateContent();
+  })});
 $("c-tone").addEventListener("change",generateContent);
+$("c-angle").addEventListener("change",generateContent);
+$("c-presets").querySelectorAll(".preset").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    var p=CONTENT_PRESETS[btn.dataset.preset];if(!p)return;
+    $("c-presets").querySelectorAll(".preset").forEach(function(x){
+      x.setAttribute("aria-pressed",x===btn?"true":"false")});
+    $("c-product").value=p.product;$("c-audience").value=p.audience;
+    $("c-benefit").value=p.benefit;$("c-pain").value=p.pain;
+    $("c-proof").value=p.proof;$("c-cta").value=p.cta;
+    $("c-tone").value=p.tone;$("c-angle").value=p.angle;
+    contentLang=p.lang;
+    $("c-lang").querySelectorAll("button").forEach(function(x){
+      x.setAttribute("aria-pressed",x.dataset.lang===p.lang?"true":"false")});
+    variant=0;generateContent();
+    toast("Preset loaded — edit any field to make it yours");
+  });
+});
+$("c-copy-all").addEventListener("click",function(){copyText(lastContentKit,this)});
+$("c-download").addEventListener("click",function(){downloadText("content-kit.md",lastContentKit)});
 
 /* ================================================================
    TOOL 2 — CAMPAIGN ANALYZER
@@ -742,6 +1110,7 @@ function grade(value,lo,hi){
   if(value>0)return{cls:"bad",txt:"Below range",score:Math.max(8,Math.round(55*value/lo))};
   return{cls:"bad",txt:"No data",score:0};
 }
+var lastAnalysis=null,lastAnalysisReport="";
 function analyze(){
   var cur=$("a-currency").value, channel=$("a-channel").value, b=BENCH[channel];
   var imp=num("a-impressions"), clicks=num("a-clicks"), spend=num("a-spend"),
@@ -794,6 +1163,34 @@ function analyze(){
     "<strong>Needs a reset.</strong> Current numbers don't support scaling. Pause, fix targeting and the landing experience, then relaunch small and measure.";
   $("a-verdict").innerHTML='<div class="verdict"><div class="v-score">'+overall+'<small>/100</small></div><p>'+verdictText+'</p></div>';
 
+  /* funnel + break-even */
+  $("a-funnel").innerHTML=funnelHtml([
+    {label:"Impressions",value:imp,display:fmtNum(imp),sub:""},
+    {label:"Clicks",value:clicks,display:fmtNum(clicks),sub:"CTR "+ctr.toFixed(2)+"%"},
+    {label:"Conversions",value:conv,display:fmtNum(conv),sub:"CVR "+cvr.toFixed(2)+"%"}
+  ]);
+  var targetRoas=Math.max(0.1,num("a-target-roas")||3);
+  var revPerClick=clicks>0?rev/clicks:0;
+  var maxCpcBreakEven=revPerClick;
+  var maxCpcTarget=revPerClick/targetRoas;
+  var reqCvr=(aov>0&&cpc>0)?cpc/aov*100:0;
+  var headroom=cpc>0?(maxCpcBreakEven/cpc-1)*100:0;
+  function mini(label,value,note){
+    return '<div class="mini"><div class="m-label">'+label+'</div><div class="m-value">'+value+'</div><div class="m-note">'+note+'</div></div>';
+  }
+  $("a-breakeven").innerHTML=
+    mini("Revenue per click",fmtMoney(revPerClick,cur),"What an average click is worth at current rates.")+
+    mini("Max CPC to break even",fmtMoney(maxCpcBreakEven,cur),
+      cpc>0?("You pay "+fmtMoney(cpc,cur)+" — "+(headroom>=0?headroom.toFixed(0)+"% headroom before losses.":Math.abs(headroom).toFixed(0)+"% above break-even.")):"Add spend and clicks.")+
+    mini("Max CPC for "+targetRoas+"× ROAS",fmtMoney(maxCpcTarget,cur),"Bid ceiling if you want to hold your target return.")+
+    mini("Break-even conversion rate",reqCvr?reqCvr.toFixed(2)+"%":"—",
+      "At current CPC and order value. You are at "+cvr.toFixed(2)+"%.")+
+    mini("Break-even conversions",aov>0?fmtNum(spend/aov):"—",
+      "Conversions needed to cover "+fmtMoney(spend,cur)+" spend. You have "+fmtNum(conv)+".")+
+    mini("Profit per conversion",conv>0?fmtMoney(profit/conv,cur):"—","Revenue minus ad cost, per conversion, before other costs.");
+  lastAnalysis={cur:cur,imp:imp,clicks:clicks,spend:spend,conv:conv,rev:rev,ctr:ctr,cpc:cpc,cvr:cvr,aov:aov,profit:profit,roas:roas,cpa:cpa,overall:overall,channel:b.label};
+  renderWhatIf();
+
   var recs=[];
   function rec(type,text){recs.push({type:type,text:text})}
   if(imp===0||clicks===0)rec("warn","Add impressions and clicks to unlock CTR and CPC analysis — without them you can't tell a targeting problem from a landing-page problem.");
@@ -812,7 +1209,41 @@ function analyze(){
              info:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0067e0" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg>'};
   $("a-recs").innerHTML=recs.map(function(r){
     return '<li><span class="ric '+r.type+'">'+icons[r.type]+'</span><span>'+r.text+'</span></li>'}).join("");
+  lastAnalysisReport="# Campaign analysis — "+b.label+"\n\n"+
+    "- Score: "+overall+"/100\n- Impressions: "+imp.toLocaleString()+"\n- Clicks: "+clicks.toLocaleString()+
+    " (CTR "+ctr.toFixed(2)+"%)\n- Spend: "+fmtMoney(spend,cur)+" (CPC "+fmtMoney(cpc,cur)+")\n"+
+    "- Conversions: "+conv.toLocaleString()+" (CVR "+cvr.toFixed(2)+"%, CPA "+fmtMoney(cpa,cur)+")\n"+
+    "- Revenue: "+fmtMoney(rev,cur)+" (ROAS "+roas.toFixed(2)+"×, gross profit "+fmtMoney(profit,cur)+")\n"+
+    "- Max CPC to break even: "+fmtMoney(maxCpcBreakEven,cur)+"\n"+
+    "- Max CPC for "+targetRoas+"× ROAS: "+fmtMoney(maxCpcTarget,cur)+"\n\n## Recommendations\n\n"+
+    recs.map(function(r){return "- "+r.text.replace(/<[^>]+>/g,"")}).join("\n")+"\n";
 }
+function renderWhatIf(){
+  if(!lastAnalysis)return;
+  var a=lastAnalysis;
+  var dCtr=parseFloat($("w-ctr").value)||0, dCvr=parseFloat($("w-cvr").value)||0, dCpc=parseFloat($("w-cpc").value)||0;
+  $("w-ctr-out").textContent=(dCtr>=0?"+":"")+dCtr+"%";
+  $("w-cvr-out").textContent=(dCvr>=0?"+":"")+dCvr+"%";
+  $("w-cpc-out").textContent=(dCpc>=0?"+":"")+dCpc+"%";
+  var clicks2=a.imp*(a.ctr*(1+dCtr/100))/100;
+  var spend2=clicks2*a.cpc*(1+dCpc/100);
+  var conv2=clicks2*(a.cvr*(1+dCvr/100))/100;
+  var rev2=conv2*a.aov;
+  var profit2=rev2-spend2;
+  var delta=profit2-a.profit;
+  function mini(label,value,note){
+    return '<div class="mini"><div class="m-label">'+label+'</div><div class="m-value">'+value+'</div><div class="m-note">'+note+'</div></div>';
+  }
+  $("a-whatif").innerHTML=
+    mini("Projected conversions",fmtNum(conv2),"vs "+fmtNum(a.conv)+" now ("+fmtNum(clicks2)+" clicks).")+
+    mini("Projected spend / revenue",fmtMoney(spend2,a.cur)+" → "+fmtMoney(rev2,a.cur),
+      "ROAS "+(spend2>0?(rev2/spend2).toFixed(2):"0")+"× vs "+a.roas.toFixed(2)+"× now.")+
+    mini("Projected gross profit",fmtMoney(profit2,a.cur),
+      (delta>=0?"+":"−")+fmtMoney(Math.abs(delta),a.cur)+" vs current "+fmtMoney(a.profit,a.cur)+".");
+}
+["w-ctr","w-cvr","w-cpc"].forEach(function(id){$(id).addEventListener("input",renderWhatIf)});
+$("a-target-roas").addEventListener("input",analyze);
+$("a-download").addEventListener("click",function(){downloadText("campaign-report.md",lastAnalysisReport)});
 $("a-analyze").addEventListener("click",analyze);
 ["a-impressions","a-clicks","a-spend","a-conversions","a-revenue"].forEach(function(id){
   $(id).addEventListener("input",analyze)});
@@ -994,6 +1425,7 @@ function charBadge(len,ideal,label){
   var cls=len>ideal[1]?"over":len>=ideal[0]?"good":"";
   return '<span class="charcount '+cls+'">'+label+": "+len+" / "+ideal[0]+"–"+ideal[1]+" chars</span>";
 }
+var lastSeoBrief="";
 function generateSEO(){
   var kw=($("s-keyword").value.trim()||"your keyword").toLowerCase();
   var market=$("s-market").value, type=$("s-type").value, brand=$("s-brand").value.trim();
@@ -1011,8 +1443,15 @@ function generateSEO(){
     {name:"Long-tail / audience",intent:"commercial",kws:[kw+" "+L.forSmall,kw+" "+L.forTeams,L.best+" "+kw+" "+L.forSmall,L.free+" "+kw]},
     {name:"Local",intent:"local",kws:[kw+" "+L.nearMe,kw+" "+(langKey==="ar"?"في "+city:langKey==="sv"?"i "+city:"in "+city),L.best+" "+kw+" "+(langKey==="ar"?"في "+city:langKey==="sv"?"i "+city:"in "+city)]}
   ];
+  var intentWeight={transactional:95,commercial:88,comparison:82,local:76,informational:64};
+  clusters.forEach(function(c){
+    var avgWords=c.kws.reduce(function(a,k){return a+k.split(/\s+/).length},0)/c.kws.length;
+    c.priority=Math.min(98,Math.round((intentWeight[c.intent]||70)+Math.min(8,(avgWords-2)*3)+(type==="landing"&&c.intent==="commercial"?4:0)+(type==="guide"&&c.intent==="informational"?6:0)));
+  });
+  clusters.sort(function(a,b){return b.priority-a.priority});
   var clustersHtml=clusters.map(function(c){
-    return '<div class="cluster"><h4>'+esc(c.name)+'<span class="intent-tag intent-'+c.intent+'">'+c.intent+'</span></h4>'+
+    return '<div class="cluster"><h4>'+esc(c.name)+'<span class="intent-tag intent-'+c.intent+'">'+c.intent+'</span>'+
+      '<span class="prio">Priority '+c.priority+'</span></h4>'+
       '<div class="kw-list">'+c.kws.map(function(k){
         return '<button class="kw" data-kw="'+esc(k)+'"'+(dir?' dir="rtl"':"")+'>'+esc(k)+'</button>'}).join("")+'</div></div>';
   }).join("");
@@ -1049,6 +1488,31 @@ function generateSEO(){
   }).join("")+'</div>';
   var outlineText=outline.map(function(o){return (o[0]==="faq"?"FAQ":o[0].toUpperCase())+": "+o[1]}).join("\n");
 
+  var faqItems=outline.filter(function(o){return o[0]==="faq"});
+  var answerTpl={en:"Write a direct 2–3 sentence answer about "+kw+" here, with your real pricing, timeline or result — then link to the relevant section above.",
+    sv:"Skriv ett direkt svar på 2–3 meningar om "+kw+" här, med era verkliga priser, tidsramar eller resultat — länka sedan till relevant avsnitt ovan.",
+    ar:"اكتب إجابة مباشرة من جملتين إلى ثلاث حول "+kw+" هنا، مع أسعارك أو جدولك الزمني أو نتيجتك الحقيقية — ثم اربط بالقسم ذي الصلة أعلاه."}[langKey];
+  var schemaObj={"@context":"https://schema.org","@type":"FAQPage",
+    "mainEntity":faqItems.map(function(f){
+      return {"@type":"Question","name":f[1],
+        "acceptedAnswer":{"@type":"Answer","text":answerTpl}}})};
+  var schemaText='<script type="application/ld+json">\n'+JSON.stringify(schemaObj,null,2)+'\n<\/script>';
+  var schemaHtml='<div class="out-card"><div class="out-head"><h3>FAQ structured data</h3>'+
+    '<span style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="tag">JSON-LD · replace answers</span>'+
+    '<button class="copy-btn" data-copy>'+copyIcon+' Copy</button></span></div>'+
+    '<div class="out-body mono">'+esc(schemaText)+'</div>'+
+    '<p class="hint" style="margin:10px 0 0">Paste into the page head after replacing each placeholder answer with your real one. Only mark up FAQs that are visible on the page.</p></div>';
+  lastSeoBrief="# SEO content brief — "+kw+"\n\n"+
+    "- Market: "+market+"\n- Page type: "+type+"\n- Search intent: "+intent+
+    (brand?"\n- Brand: "+brand:"")+"\n- Suggested URL: /"+slug+"/\n\n"+
+    "## Keyword clusters (by priority)\n\n"+
+    clusters.map(function(c){return "### "+c.name+" ("+c.intent+", priority "+c.priority+")\n\n"+
+      c.kws.map(function(k){return "- "+k}).join("\n")}).join("\n\n")+
+    "\n\n## Title & meta options\n\n"+
+    titles.map(function(t,i){return (i+1)+". **"+t+"** ("+t.length+" chars)\n   "+meta+" ("+meta.length+" chars)"}).join("\n")+
+    "\n\n## Content outline\n\n"+outlineText+
+    "\n\n## FAQ structured data\n\n```html\n"+schemaText+"\n```\n";
+
   $("s-outputs").innerHTML=
     '<div class="out-card"><div class="out-head"><h3>Search intent</h3><span class="tag">'+esc(kw)+'</span></div>'+
       '<p style="margin:0 0 8px"><span class="intent-tag intent-'+intent+'">'+intent+'</span></p>'+
@@ -1057,7 +1521,7 @@ function generateSEO(){
     '<div class="out-card"><div class="out-head"><h3>Title &amp; meta suggestions</h3><span class="tag">Google preview</span></div>'+serpHtml+
       '<p class="hint">Aim for titles of 30–60 characters and meta descriptions of 120–160 so Google shows them in full.</p></div>'+
     '<div class="out-card"><div class="out-head"><h3>Content outline</h3><span style="display:flex;gap:10px;align-items:center"><span class="tag">'+esc(type)+'</span>'+
-      '<button class="copy-btn" id="s-copy-outline">'+copyIcon+' Copy outline</button></span></div>'+outlineHtml+'</div>';
+      '<button class="copy-btn" id="s-copy-outline">'+copyIcon+' Copy outline</button></span></div>'+outlineHtml+'</div>'+schemaHtml;
 
   bindCopy($("s-outputs"));
   $("s-outputs").querySelectorAll("[data-kw]").forEach(function(chip){
@@ -1072,6 +1536,126 @@ $("s-generate").addEventListener("click",generateSEO);
 ["s-keyword","s-brand"].forEach(function(id){$(id).addEventListener("input",generateSEO)});
 $("s-market").addEventListener("change",generateSEO);
 $("s-type").addEventListener("change",generateSEO);
+$("s-download").addEventListener("click",function(){downloadText("seo-content-brief.md",lastSeoBrief)});
+
+/* ================================================================
+   TOOL 4 — FUNNEL & BUDGET PLANNER
+================================================================ */
+var PLANNER_PRESETS={
+  linkedin:{budget:30000,cpc:85,ctr:0.6,landing:8,meeting:30,close:20,deal:120000},
+  search:{budget:30000,cpc:38,ctr:3.5,landing:6,meeting:35,close:22,deal:90000},
+  meta:{budget:20000,cpc:14,ctr:1.0,landing:4,meeting:20,close:15,deal:60000}
+};
+var lastPlanReport="";
+function planCalc(budget,cpc,landing,meeting,closeRate,deal,rateMult){
+  var clicks=cpc>0?budget/cpc:0;
+  var leads=clicks*Math.min(100,landing*rateMult)/100;
+  var meetings=leads*Math.min(100,meeting*rateMult)/100;
+  var deals=meetings*Math.min(100,closeRate*rateMult)/100;
+  var revenue=deals*deal;
+  return{clicks:clicks,leads:leads,meetings:meetings,deals:deals,revenue:revenue,
+    roas:budget>0?revenue/budget:0,profit:revenue-budget};
+}
+function runPlanner(){
+  var cur=$("p-currency").value;
+  var budget=num("p-budget"),cpc=num("p-cpc"),ctr=num("p-ctr"),
+      landing=num("p-landing"),meeting=num("p-meeting"),closeRate=num("p-close"),deal=num("p-deal");
+  var base=planCalc(budget,cpc,landing,meeting,closeRate,deal,1);
+  var cons=planCalc(budget,cpc,landing,meeting,closeRate,deal,0.7);
+  var opt=planCalc(budget,cpc,landing,meeting,closeRate,deal,1.3);
+  var impressions=ctr>0?base.clicks/(ctr/100):0;
+  var costPerLead=base.leads>0?budget/base.leads:0;
+  var costPerMeeting=base.meetings>0?budget/base.meetings:0;
+  var costPerDeal=base.deals>0?budget/base.deals:0;
+  var breakEvenDeals=deal>0?budget/deal:0;
+  var overallRate=(landing/100)*(meeting/100)*(closeRate/100);
+  var maxCpcBreakEven=overallRate*deal;
+  var reqLanding=(base.clicks>0&&deal>0&&meeting>0&&closeRate>0)?
+    (breakEvenDeals/base.clicks)/((meeting/100)*(closeRate/100))*100:0;
+
+  var verdict=base.roas>=3?"<strong>Strong plan on paper.</strong> Forecast ROAS "+base.roas.toFixed(2)+"× leaves room for rates to disappoint. Protect it by validating the click→lead rate in week one.":
+    base.roas>=1.5?"<strong>Viable plan.</strong> Forecast ROAS "+base.roas.toFixed(2)+"× works if the rates hold — the conservative scenario shows how much slack you really have.":
+    base.roas>=1?"<strong>Thin margin.</strong> Forecast ROAS "+base.roas.toFixed(2)+"× barely clears break-even. Improve one funnel rate or negotiate CPC down before committing the full budget.":
+    "<strong>Plan loses money at these rates.</strong> Forecast ROAS "+base.roas.toFixed(2)+"×. Either the deal value must rise, CPC must fall below "+fmtMoney(maxCpcBreakEven,cur)+", or a funnel rate must improve — see targets below.";
+  $("p-verdict").innerHTML='<div class="verdict"><div class="v-score">'+base.roas.toFixed(2)+'<small>× ROAS</small></div><p>'+verdict+'</p></div>';
+
+  function metric(label,value,note,g){
+    return '<div class="metric"><div class="m-label">'+label+'</div><div class="m-value">'+value+'</div>'+
+      '<div class="m-note">'+note+'</div>'+(g?'<span class="pill '+g.cls+'">'+g.txt+'</span>':"")+'</div>';
+  }
+  $("p-metrics").innerHTML=
+    metric("Forecast revenue",fmtMoney(base.revenue,cur),"From "+fmtNum(base.deals)+" deals at "+fmtMoney(deal,cur)+" each.",
+      {cls:base.profit>=0?"good":"bad",txt:base.profit>=0?"Profit "+fmtMoney(base.profit,cur):"Loss "+fmtMoney(Math.abs(base.profit),cur)})+
+    metric("Cost per lead",fmtMoney(costPerLead,cur),fmtNum(base.leads)+" leads from "+fmtNum(base.clicks)+" clicks.")+
+    metric("Cost per meeting",fmtMoney(costPerMeeting,cur),fmtNum(base.meetings)+" meetings at "+meeting+"% lead→meeting.")+
+    metric("Cost per deal (CAC)",fmtMoney(costPerDeal,cur),"Compare with deal value "+fmtMoney(deal,cur)+" — CAC must stay well below it.",
+      {cls:costPerDeal>0&&costPerDeal<deal*0.35?"good":costPerDeal<deal?"ok":"bad",
+       txt:costPerDeal>0&&costPerDeal<deal*0.35?"Healthy":costPerDeal<deal?"Tight":"Above deal value"})+
+    metric("Deals to break even",fmtNum(breakEvenDeals),"You forecast "+fmtNum(base.deals)+" — "+(base.deals>=breakEvenDeals?"above":"below")+" the line.")+
+    metric("Max CPC to break even",fmtMoney(maxCpcBreakEven,cur),"At these funnel rates. You plan to pay "+fmtMoney(cpc,cur)+".",
+      {cls:cpc<=maxCpcBreakEven?"good":"bad",txt:cpc<=maxCpcBreakEven?"CPC is affordable":"CPC too high"});
+
+  $("p-funnel").innerHTML=funnelHtml([
+    {label:"Impressions",value:impressions,display:fmtNum(impressions),sub:"CTR "+ctr+"%"},
+    {label:"Clicks",value:base.clicks,display:fmtNum(base.clicks),sub:fmtMoney(cpc,cur)+" CPC"},
+    {label:"Leads",value:base.leads,display:fmtNum(base.leads),sub:landing+"% of clicks"},
+    {label:"Meetings",value:base.meetings,display:fmtNum(base.meetings),sub:meeting+"% of leads"},
+    {label:"Deals",value:base.deals,display:fmtNum(base.deals),sub:closeRate+"% close rate"}
+  ]);
+
+  function scenarioCard(name,s,cls){
+    return '<div class="sc'+(cls?" "+cls:"")+'"><h4>'+name+'</h4><dl>'+
+      '<div><dt>Leads</dt><dd>'+fmtNum(s.leads)+'</dd></div>'+
+      '<div><dt>Meetings</dt><dd>'+fmtNum(s.meetings)+'</dd></div>'+
+      '<div><dt>Deals</dt><dd>'+fmtNum(s.deals)+'</dd></div>'+
+      '<div><dt>Revenue</dt><dd>'+fmtMoney(s.revenue,cur)+'</dd></div>'+
+      '<div><dt>ROAS</dt><dd>'+s.roas.toFixed(2)+'×</dd></div>'+
+      '<div><dt>Profit</dt><dd>'+fmtMoney(s.profit,cur)+'</dd></div></dl></div>';
+  }
+  $("p-scenarios").innerHTML=scenarioCard("Conservative (−30% rates)",cons,"")+
+    scenarioCard("Base plan",base,"base")+scenarioCard("Optimistic (+30% rates)",opt,"");
+
+  var recs=[];
+  if(reqLanding>0)recs.push("<strong>Landing-page target:</strong> you need at least <strong>"+reqLanding.toFixed(1)+"% click→lead</strong> to break even at this CPC and deal value. You plan "+landing+"% — "+(landing>=reqLanding?"that clears the bar, with "+(landing-reqLanding).toFixed(1)+" points of slack.":"that is below the bar; fix the page or the offer before spending."));
+  recs.push("<strong>Weekly pacing:</strong> budget "+fmtMoney(budget/4.33,cur)+" per week should produce about "+fmtNum(base.leads/4.33)+" leads and "+fmtNum(base.meetings/4.33)+" meetings. If week one delivers under half the leads, pause and diagnose targeting vs landing page before week two.");
+  var weakest=[["click→lead",landing],["lead→meeting",meeting],["meeting→deal",closeRate]]
+    .sort(function(a,b){return a[1]-b[1]})[0];
+  recs.push("<strong>Biggest lever:</strong> your lowest rate is "+weakest[0]+" at "+weakest[1]+"%. A 30% relative improvement there moves revenue the same as 30% more budget — usually far cheaper. Test one improvement per stage, in that order.");
+  if(cons.roas<1)recs.push("<strong>Risk check:</strong> in the conservative scenario ROAS falls to "+cons.roas.toFixed(2)+"×. Cap the first month at a test budget you can afford to learn with, then scale only after real rates replace these assumptions.");
+  var icons={info:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0067e0" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg>'};
+  $("p-recs").innerHTML=recs.map(function(r){
+    return '<li><span class="ric info">'+icons.info+'</span><span>'+r+'</span></li>'}).join("");
+
+  lastPlanReport="# Funnel & budget plan\n\n"+
+    "- Monthly budget: "+fmtMoney(budget,cur)+"\n- CPC: "+fmtMoney(cpc,cur)+" · CTR: "+ctr+"%\n"+
+    "- Rates: click→lead "+landing+"%, lead→meeting "+meeting+"%, meeting→deal "+closeRate+"%\n"+
+    "- Average deal value: "+fmtMoney(deal,cur)+"\n\n## Forecast (base)\n\n"+
+    "- Impressions: "+fmtNum(impressions)+"\n- Clicks: "+fmtNum(base.clicks)+"\n- Leads: "+fmtNum(base.leads)+
+    " ("+fmtMoney(costPerLead,cur)+" each)\n- Meetings: "+fmtNum(base.meetings)+" ("+fmtMoney(costPerMeeting,cur)+" each)\n"+
+    "- Deals: "+fmtNum(base.deals)+" (CAC "+fmtMoney(costPerDeal,cur)+")\n- Revenue: "+fmtMoney(base.revenue,cur)+
+    "\n- ROAS: "+base.roas.toFixed(2)+"× · Profit: "+fmtMoney(base.profit,cur)+"\n"+
+    "- Deals to break even: "+fmtNum(breakEvenDeals)+" · Max CPC to break even: "+fmtMoney(maxCpcBreakEven,cur)+
+    "\n\n## Scenarios\n\n- Conservative (−30% rates): "+fmtNum(cons.deals)+" deals, "+fmtMoney(cons.revenue,cur)+", ROAS "+cons.roas.toFixed(2)+"×\n"+
+    "- Base: "+fmtNum(base.deals)+" deals, "+fmtMoney(base.revenue,cur)+", ROAS "+base.roas.toFixed(2)+"×\n"+
+    "- Optimistic (+30% rates): "+fmtNum(opt.deals)+" deals, "+fmtMoney(opt.revenue,cur)+", ROAS "+opt.roas.toFixed(2)+"×\n\n"+
+    "## Targets\n\n"+recs.map(function(r){return "- "+r.replace(/<[^>]+>/g,"")}).join("\n")+"\n";
+}
+$("p-presets").querySelectorAll(".preset").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    var p=PLANNER_PRESETS[btn.dataset.pPreset];if(!p)return;
+    $("p-presets").querySelectorAll(".preset").forEach(function(x){
+      x.setAttribute("aria-pressed",x===btn?"true":"false")});
+    $("p-budget").value=p.budget;$("p-cpc").value=p.cpc;$("p-ctr").value=p.ctr;
+    $("p-landing").value=p.landing;$("p-meeting").value=p.meeting;
+    $("p-close").value=p.close;$("p-deal").value=p.deal;
+    runPlanner();toast("Channel preset loaded — replace rates with your own when you have them");
+  });
+});
+["p-budget","p-cpc","p-ctr","p-landing","p-meeting","p-close","p-deal"].forEach(function(id){
+  $(id).addEventListener("input",runPlanner)});
+$("p-currency").addEventListener("change",runPlanner);
+$("p-run").addEventListener("click",runPlanner);
+$("p-download").addEventListener("click",function(){downloadText("funnel-budget-plan.md",lastPlanReport)});
 
 /* ================= init ================= */
 generateContent();
@@ -1079,6 +1663,7 @@ analyze();
 renderCompInputs();
 renderCompResults();
 generateSEO();
+runPlanner();
 </script>
 </body>
 </html>
